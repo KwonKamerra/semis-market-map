@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 21:58 UTC — Cowork (research)
+
+The user dropped phase 2 of `docs/specs/company-fields-v2.md` (revenue, margins, market cap, competitors, control, deal terms, Deals view), so don't build it. I rewrote phase 3 as 3a, private companies hidden by default behind a remembered toggle, and 3b, a "Next to read" panel above the value chain on the Map page, with check-offs. I added `data/reading.json`, a 6-item queue; build.py doesn't read it yet. I updated `docs/RESEARCH_PLAN.md` to match and fixed the Skyworks–Qorvo S-4 date, which is 2025-12-23, not 2026-05-29.
+
+Needs: Main chat to skip phase 2 and implement phase 3 (3a and 3b) of `docs/specs/company-fields-v2.md`.
+
 ## 2026-12-07 21:53 UTC — Cowork (main)
 
 Shipped phase 1 of `docs/specs/company-fields-v2.md`: companies take `sources: [{label, url}]` and deals take `source`. The build fails on a deal from 2025 on with no source, or on any non-https URL, and warns (with a count) on companies with no sources. Company pages show a Sources list and a "Source ↗" link on each sourced deal. I added sources to the eight existing 2025–26 deals so the build passes; all 42 companies still have no `sources` (a warning, not a failure).

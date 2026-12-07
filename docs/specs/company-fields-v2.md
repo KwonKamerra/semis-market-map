@@ -1,66 +1,104 @@
 # Spec: company fields v2
 
-Status: ready to implement. Written by Cowork (research) on 2026-12-07. Implementer: the main chat or Claude Code.
+Status as of 2026-12-07:
+- Phase 1 shipped (main chat).
+- **Phase 2 is dropped by the user. Don't build it.**
+- **Phase 3 is next.** It now covers private companies with a show/hide toggle, plus a reading queue on the Map page.
 
-## Goal
+Written by Cowork (research). Implementer: the main chat or Claude Code.
 
-Make the map answer a banker's four questions for any company: how big it is, who it competes with, who controls it, and what deals it has done. Also, every fact in `data/` should carry a source, which today's schema can't do. Phase 1 blocks all new content, so ship it first, even on its own.
+## Phase 1: sources (shipped 2026-12-07)
 
-## Phase 1: sources (blocks new content)
+Companies take `sources: [{label, url}]` and deals take `source`. The build fails on a deal from 2025 on with no source, or on a URL that isn't https. It warns on companies with no sources. Company pages list the sources.
 
-**Data**
-- Company: add `sources: [{ "label": string, "url": string }]`. These are the URLs behind the entry's facts (filing, investor-relations page, press release).
-- Deal: add `source: string` (a URL).
+## Phase 2: dropped
 
-**Build (`scripts/build.py`)**
-- A deal with `year >= 2025` and no `source` fails the build.
-- A company with no `sources` produces a warning, not a failure, so the 42 legacy entries still build. Print the count of unsourced companies.
-- Every URL must start with `https://`.
+Revenue, gross margin, market cap, named competitors, controlling holders, deal value and role, and the Deals view are not wanted for now. Don't build any of it. If one of them comes back later, it gets its own spec.
 
-**Site**
-- The company page gets a "Sources" list at the bottom.
-- Each deal row gets a "Source ↗" link when its source is present.
+## Phase 3: private companies and a reading queue
 
-**Done when** a new company with sources and sourced deals builds and shows its links, and a 2026 deal with no source fails the build.
+### 3a. Private companies, hidden by default
 
-## Phase 2: scale, competitors, control, deal terms
+**Goal.** Private companies can sit on the map without cluttering the public-company view.
 
 **Data**
-- `fin: { "fy": "FY2026", "revenue_usd_bn": number, "gross_margin_pct": number, "source": url }`. Use GAAP figures from the latest annual filing, converted to USD at the filing's stated rate for non-US filers. This changes once a year.
-- `mkt_cap: { "usd_bn": number, "as_of": "YYYY-MM-DD", "source": url }`. This value goes stale, so the site always shows its as-of date.
-- `competes_with: [company ids]`. Use only direct rivals in the same product category, not every company in the same sub-segment. Pairs don't have to be listed on both companies.
-- `control: { "text": string, "source": url }`. Name holders who limit what M&A can happen: a parent company, a sponsor, a government stake, or a stake above 10% (for example, SoftBank in Arm, Mubadala in GlobalFoundries, the US government in Intel). Leave it out when there's no such holder.
-- Deal: add `value_usd_bn` (headline enterprise or equity value as announced, or null if undisclosed), `role` (`acquirer` | `target` | `seller` | `investor` | `investee` | `licensor` | `licensee`), and an optional `counterparty` (a company id when the other party is on the map).
-
-**Build**
-- Validate that `competes_with` and `counterparty` ids exist.
-- Validate `role` against its allowed values.
-- If `fin` or `mkt_cap` is present, it must include its `source`.
-
-**Site**
-- On the company page, add fact tiles for Revenue (with FY), Gross margin and Market cap (with as-of date), plus a Control line. Show "Competes with" as chips that link to each company.
-- In the Companies table, add sortable Revenue and Market cap columns.
-- **New "Deals" view.** One table of every deal across all companies: year, acquirer or investor, target, value, status and layer, sortable and filterable by layer and status. A deal entered on both parties appears once: dedupe on `counterparty` plus year. This is the precedent-transactions list.
-
-**Done when** NVIDIA, Broadcom and TI show revenue, gross margin, market cap and competitors; the Deals view lists every deal with no duplicates; and sorting by market cap works.
-
-## Phase 3: private companies
-
-**Data**
-- Allow `filing: "Private"` and `ticker: ""` (ticker becomes optional).
-- `private: { "last_round": { "name": string, "date": "YYYY-MM", "amount_usd_bn": number, "post_money_usd_bn": number|null, "lead": string, "source": url }, "secondary": { "implied_value_usd_bn": number, "as_of": "YYYY-MM-DD", "source": "Caplight" }, "exit_path": string }`.
+- Allow `filing: "Private"`. `ticker` may be `""`.
+- Add a `private` object:
+  ```json
+  "private": {
+    "last_round": { "name": "Series F", "date": "YYYY-MM", "amount_usd_bn": 1.0, "post_money_usd_bn": 11.0, "lead": "…", "source": "https://…" },
+    "secondary": { "implied_value_usd_bn": 8.4, "as_of": "YYYY-MM-DD", "source": "Caplight" },
+    "exit_path": "IPO targeted for 2027"
+  }
+  ```
+  `post_money_usd_bn` may be null. `secondary` is optional.
 
 **Build**
 - Accept `"Private"` in `FILINGS`.
-- Require `private.last_round.source`.
+- A company with `filing: "Private"` must have `private.last_round.source`, and it must be https.
 
 **Site**
-- Add a "Private" column or group in the Companies table, and a "Private" badge on map chips.
-- The company page shows last round, post-money and secondary value, each with its date.
-- Search must not crash on an empty ticker (`app.js` line 148 calls `c.ticker.toLowerCase()`).
+- Add a "Show private companies" toggle on the Map and Companies views. It is **off by default** and remembers its state in localStorage.
+- **Off:** private companies are hidden everywhere: map chips, sub-segment counts, the Companies table and search results.
+- **On:** they appear with a small "Private" badge on the map chip and in the table row.
+- The company page shows the last round (name, date, amount, post-money, lead) and the secondary value, each with its date. A private company's page opened by direct link always shows, whatever the toggle says.
+- Search must not crash on an empty ticker (`c.ticker.toLowerCase()` in `app.js`).
 
-**Done when** a private company (Altera is the first planned) builds, shows in the map and table with a Private badge, and displays dated valuation data.
+**Done when** a test private company:
+- builds,
+- is invisible on first load,
+- appears with a badge once the toggle is on,
+- and keeps the toggle on after a page reload.
+
+### 3b. Reading queue on the Map page
+
+**Goal.** Opening the site shows the next three things to read. The user checks one off and the next one takes its place. Research maintains the list; the user only reads and checks.
+
+**Data.** This is `data/reading.json`, which research has already written and keeps current. The array order is the reading order.
+```json
+{
+  "updated": "YYYY-MM-DD",
+  "items": [
+    { "id": "nvda-10-k-fy2026", "company": "nvda", "doc": "10-K", "period": "FY2026",
+      "title": "NVIDIA 10-K, fiscal 2026", "filed": "2026-02-25",
+      "url": "https://…", "why": "One line on what to read it for." }
+  ]
+}
+```
+- Required: `id`, `doc`, `title`, `url`, `why`.
+- Optional: `company`, `period`, `filed`.
+
+**Build**
+- Read `data/reading.json` and bundle it.
+- Fail the build if:
+  - an `id` is duplicated,
+  - a `url` isn't https,
+  - a `company` isn't an id in `companies.json`,
+  - or `filed` isn't `YYYY-MM-DD`.
+
+**Site**
+- Put a "Next to read" panel at the top of the Map page, above the value chain. Move the chain down to make room.
+- The panel shows the first three unread items, numbered 1–3. Use clearly larger type than the map chips: titles at about 18–20px, the "why" line at normal body size.
+- Each row has:
+  - a checkbox,
+  - the title, linking to the filing in a new tab,
+  - the company name if there is one,
+  - the filed date if there is one,
+  - the "why" line.
+- **Checking a row** marks that item read in localStorage, keyed by `id`. The row leaves and the next unread item moves up.
+- **Read automatically:** an item also counts as read when a note in `notes/` matches its `company`, `doc` and `period` (doc compared case-insensitively). That way, debriefing a filing clears it.
+- **Footer:**
+  - "N of M read · list updated <updated>".
+  - A "Show read" link that lists read items, each with an undo to uncheck it.
+- **When everything is read**, the panel says "All caught up. New items appear as research updates the list."
+- When research reorders or replaces items, read state carries over by `id`. Ids are never reused.
+
+**Done when** the Map page:
+- opens with the panel above the chain, showing items 1–3 from `reading.json`;
+- after checking item 1, shows items 2–4, and the checkbox state survives a reload;
+- treats an item as read when a matching note exists;
+- and the build fails on a bad `company` id.
 
 ## Out of scope
 
-Live price feeds, deal advisers, and per-segment revenue. Revisit advisers once the Deals view exists.
+Live price feeds, deal advisers, syncing read state across devices, and anything from phase 2.

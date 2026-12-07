@@ -40,11 +40,11 @@ Private entries wait on the `company-fields-v2` spec (phase 3).
 - **2026-12-07: Added "Back-end & packaging equipment" under Equipment & Materials.** HBM stacking made bonding tools a chokepoint, and Besi drew reported approaches from Lam and Applied in 2026. Renamed "Deposition & etch" to "Deposition, etch & other process steps" so implant and anneal (Axcelis, Veeco) have a home.
 - **End Markets stays a context layer.** "Automotive & industrial" has no company entries on purpose: the analog and power companies in Layer 2 are the read-through. This is not a gap.
 - **No systems or AI-infrastructure layer.** Tradeoff: rack-scale selling (NVIDIA systems, AMD buying ZT) blurs the line, so the map misses deal flow among server makers and networking-equipment vendors. Revisit only if hardware coverage becomes a goal.
-- **Fields:** see `docs/specs/company-fields-v2.md`. The fields to add are sources, scale (revenue, gross margin, market cap), named competitors, controlling holders, deal value and role, private-company data, and a precedent-deals view. No existing field gets cut.
+- **Fields:** see `docs/specs/company-fields-v2.md`. Phase 1 (sources) shipped 2026-12-07. **The user dropped phase 2 on 2026-12-07** (revenue, margins, market cap, competitors, control, deal terms, Deals view); don't propose those again unless the user raises them. Phase 3 is next: private companies, hidden by default behind a toggle, and a reading queue on the Map page. No existing field gets cut.
 
 ## Priority list
 
-Batch 1 depends on phase 1 of the spec (source fields), because every new fact needs a source.
+Phase 1 (source fields) has shipped, so batch 1 can start. Batch 7 waits on phase 3.
 
 | # | Batch | Companies | Why now |
 |---|---|---|---|
@@ -69,22 +69,21 @@ Corrections made 2026-12-07: SK Hynix now lists ADRs on Nasdaq (SKHY) and files 
 
 ## Reading plan
 
-One filing a day, in this order:
+The queue lives in `data/reading.json`; the array order is the reading order. Once spec phase 3b ships, the Map page shows the first three unread items. Research maintains the list; the user only reads and checks items off.
 
-1. **Skyworks/Qorvo S-4** (effective 2026-05-29): "Background of the Merger" and "Opinions of Financial Advisors". This is the job: how a deal was run and how the advisers valued it (trading comparables, precedent transactions, DCF, contribution analysis).
-2. **NVIDIA FY2026 10-K, plus the 2026-11-11 8-K on the CEO transition.** NVIDIA is the source of demand. Read for customer concentration, purchase commitments and supply agreements.
-3. **TSMC 2025 20-F.** TSMC is the supply chokepoint. Its capex is the equipment layer's revenue, and its customer concentration mirrors NVIDIA's.
-4. **Broadcom's latest 10-K.** Custom silicon plus VMware, read through acquisition accounting: amortization, stock-based compensation and non-GAAP adjustments.
-5. **Micron FY2026 10-K.** The memory upcycle and HBM. Compare pricing and inventory commentary with the 2023 downturn.
-6. **Applied Materials' latest 10-K.** Equipment demand, China mix, services.
-7. **TI–Silicon Labs merger proxy.** A second merger proxy, this time an all-cash deal. Compare it with the stock-and-cash Skyworks/Qorvo deal.
+Rules:
+- **Mostly 10-Ks and 20-Fs** (the user's preference). Merger documents (S-4, merger proxy) are allowed, but at most one in any five items.
+- **Each item** needs a filed or verified filing, an https link to SEC EDGAR or the company's investor-relations site, and a one-line "why" that says what to read it for.
+- **Refresh** when: a queued company files a newer annual report; fewer than three unread items remain; a batch adds companies that change which filings matter most. Bump `updated` each time.
+- **Ids are permanent.** Never reuse one; read state carries over by id.
+- Research can't see the user's check-offs (they're stored in the browser). Notes in `notes/` and what the user says are the signal for what has been read.
 
-Swap in the Marvell–Lumentum S-4 for item 7 once it's filed.
+Pending additions, each once it's filed: Broadcom's FY2026 10-K, Applied Materials' FY2026 10-K (its fiscal year ended 2026-10-25), and the Marvell–Lumentum S-4.
 
 ## Sources for this plan
 
 - Skyworks–Qorvo close, 2026-10-05: https://www.morningstar.com/news/globe-newswire/9839525/skyworks-completes-combination-with-qorvo
-- Skyworks–Qorvo S-4 effective 2026-05-29: https://www.globenewswire.com/news-release/2026/09/30/3371865/0/en/index.html
+- Skyworks–Qorvo S-4 filed 2025-12-04, effective 2025-12-23: https://ir.qorvo.com/node/25411/html
 - Axcelis–Veeco timing (SAMR pending, close by end of Q1 2027): https://www.sec.gov/Archives/edgar/data/0001113232/000110465926120939/tm2628711d1_ex99-1.htm
 - Marvell–Lumentum: https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm
 - Besi takeover interest: https://www.trendforce.com/news/2026/03/13/news-hybrid-bonding-leader-besi-reportedly-draws-takeover-interest-lam-applied-materials-rumored/
