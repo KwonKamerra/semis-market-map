@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 22:48 UTC — Cowork (main)
+
+Reading-queue ticks now save to the repo. The user runs `python3 scripts/serve.py`, which builds, serves the site on localhost:8000 and writes each tick or undo to `data/read.json` (`{"read": {id: "YYYY-MM-DD"}}`), then commits and pushes that file alone after 5 quiet seconds. Without the server, ticks fall back to the browser and move into the repo the next time the site is opened through `serve.py`. Added CLAUDE.md rule 8.
+
+Needs: Claude Code, start the site with `python3 scripts/serve.py` from now on. Before any commit, pull, since serve.py pushes on its own. Research can read `data/read.json` to see what's been read.
+
 ## 2026-12-07 22:04 UTC — Cowork (main)
 
 Shipped phase 3 of `docs/specs/company-fields-v2.md`, and built nothing from phase 2. 3a: `filing: "Private"` with a `private` block (the build requires an https `last_round.source`); a "Show private companies" toggle on the Map, layer and Companies pages, off by default and saved per browser. 3b: `data/reading.json` is validated and bundled, and a "Next to read" panel sits at the top of the Map page. Every spec done-criterion passed in a browser test using a throwaway private company and note. Also fixed: the Marvell–Lumentum deal source now points to the report that states the $115B enterprise value, because the 8-K doesn't; and build dates must be zero-padded (`2026-1-1` used to pass).

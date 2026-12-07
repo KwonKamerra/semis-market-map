@@ -83,14 +83,54 @@
   }
 
   // ── Reading queue (data/reading.json) ──────────────
+  // Read state lives in the repo (data/read.json): bundled at build time, and live through
+  // scripts/serve.py when it's running. Without the server, ticks are kept in this browser
+  // and moved into the repo the next time the page is opened through serve.py.
   const R = D.reading || { items: [] };
-  let readDone = store.get(PREF_READ, {});
-  if (!readDone || typeof readDone !== 'object') readDone = {};
+  const repoRead = Object.assign({}, D.read || {});
+  let localRead = store.get(PREF_READ, {});
+  if (!localRead || typeof localRead !== 'object') localRead = {};
+  let api = 'checking'; // 'checking' | 'on' | 'off'
   let showReadList = false;
+  const today = () => new Date().toISOString().slice(0, 10);
   // A note on the same company, doc and period also counts as reading the item.
   const noteMatches = it => !!it.company && D.notes.some(n =>
     n.company === it.company && (n.doc || '').toLowerCase() === it.doc.toLowerCase() && (n.period || '') === (it.period || ''));
-  const itemRead = it => !!readDone[it.id] || noteMatches(it);
+  const itemRead = it => !!(repoRead[it.id] || localRead[it.id]) || noteMatches(it);
+
+  function setRepoRead(read) {
+    Object.keys(repoRead).forEach(k => delete repoRead[k]);
+    Object.assign(repoRead, read || {});
+  }
+
+  async function postRead(id, read) {
+    const res = await fetch('api/read', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, read }) });
+    if (!res.ok) throw new Error(`save failed: ${res.status}`);
+    setRepoRead((await res.json()).read);
+  }
+
+  async function connectApi() {
+    if (!/^https?:$/.test(location.protocol)) { api = 'off'; return; }
+    try {
+      const res = await fetch('api/read', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      setRepoRead((await res.json()).read);
+      api = 'on';
+      for (const id of Object.keys(localRead)) if (!repoRead[id]) await postRead(id, true);
+      localRead = {};
+      store.set(PREF_READ, localRead);
+    } catch (e) {
+      api = 'off';
+    }
+  }
+
+  async function setRead(id, read) {
+    if (api === 'on') {
+      try { await postRead(id, read); return; } catch (e) { api = 'off'; }
+    }
+    if (read) localRead[id] = today(); else delete localRead[id];
+    store.set(PREF_READ, localRead);
+  }
 
   function readingPanel() {
     const items = R.items || [];
@@ -110,24 +150,41 @@
         </div>
       </li>`;
     }).join('');
-    const readList = showReadList && read.length ? `<ul class="rq-read">${read.map(it => `<li><span>${esc(it.title)}</span>${readDone[it.id]
-      ? `<button class="rq-link" data-undo="${esc(it.id)}">Undo</button>` : '<span class="muted">read via note</span>'}</li>`).join('')}</ul>` : '';
+    const readRow = it => {
+      const when = repoRead[it.id] || localRead[it.id];
+      let action;
+      if (localRead[it.id] || (repoRead[it.id] && api === 'on')) action = `<button class="rq-link" data-undo="${esc(it.id)}">Undo</button>`;
+      else if (repoRead[it.id]) action = '<span class="muted">saved in repo</span>';
+      else action = '<span class="muted">read via note</span>';
+      return `<li><span>${esc(it.title)}</span><span class="rq-read-right">${typeof when === 'string' ? `<span class="muted">${esc(when)}</span>` : ''}${action}</span></li>`;
+    };
+    const readList = showReadList && read.length ? `<ul class="rq-read">${read.map(readRow).join('')}</ul>` : '';
+    const saving = api === 'on' ? '<span class="rq-saved">Saved to repo</span>'
+      : api === 'off' ? '<span class="rq-local">Saving in this browser only. Open the site with <code>python3 scripts/serve.py</code> to save ticks to the repo.</span>' : '';
     return `<section class="rq" id="readingQueue">
       <div class="eyebrow">Next to read</div>
       ${rows ? `<ol class="rq-list">${rows}</ol>` : '<div class="rq-done">All caught up. New items appear as research updates the list.</div>'}
       <div class="rq-foot"><span>${read.length} of ${items.length} read${R.updated ? ` · list updated ${esc(R.updated)}` : ''}</span>${read.length ? `<button class="rq-link" id="rqShowRead">${showReadList ? 'Hide read' : 'Show read'}</button>` : ''}</div>
       ${readList}
+      ${saving ? `<div class="rq-status">${saving}</div>` : ''}
     </section>`;
+  }
+
+  function refreshReading() {
+    const el = document.getElementById('readingQueue');
+    if (!el) return;
+    el.outerHTML = readingPanel();
+    bindReading();
   }
 
   function bindReading() {
     const el = document.getElementById('readingQueue');
     if (!el) return;
-    const refresh = () => { el.outerHTML = readingPanel(); bindReading(); };
-    el.querySelectorAll('[data-read]').forEach(cb => cb.addEventListener('change', () => { readDone[cb.dataset.read] = true; store.set(PREF_READ, readDone); refresh(); }));
-    el.querySelectorAll('[data-undo]').forEach(b => b.addEventListener('click', () => { delete readDone[b.dataset.undo]; store.set(PREF_READ, readDone); refresh(); }));
+    const act = (control, id, read) => { control.disabled = true; setRead(id, read).then(refreshReading); };
+    el.querySelectorAll('[data-read]').forEach(cb => cb.addEventListener('change', () => act(cb, cb.dataset.read, true)));
+    el.querySelectorAll('[data-undo]').forEach(b => b.addEventListener('click', () => act(b, b.dataset.undo, false)));
     const t = document.getElementById('rqShowRead');
-    if (t) t.addEventListener('click', () => { showReadList = !showReadList; refresh(); });
+    if (t) t.addEventListener('click', () => { showReadList = !showReadList; refreshReading(); });
   }
 
   // ── Views ──────────────────────────────────────────
@@ -372,4 +429,5 @@
   document.getElementById('builtAt').textContent = `Built ${D.built_at}`;
   window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
   render();
+  connectApi().then(refreshReading);
 })();

@@ -116,6 +116,23 @@ def load_reading(ids, errors):
     return reading
 
 
+def load_read_state(reading, errors, warnings_out):
+    """data/read.json: reading-queue items the user ticked, written by scripts/serve.py."""
+    path = DATA / "read.json"
+    if not path.exists():
+        return {}
+    read = load_json("read.json").get("read", {})
+    if not isinstance(read, dict):
+        errors.append("read.json: `read` must be an object of {item id: YYYY-MM-DD}")
+        return {}
+    known = {item.get("id") for item in reading.get("items", [])}
+    for item_id, when in read.items():
+        check_date(when, "%Y-%m-%d", f"read.json: {item_id}", errors)
+        if item_id not in known:
+            warnings_out.append(item_id)
+    return read
+
+
 def main():
     errors = []
     warnings = []
@@ -163,6 +180,8 @@ def main():
                 check_url(w["source"], f"{cid}: watch {w.get('date')}", errors)
 
     reading = load_reading(seen, errors)
+    stale_read = []
+    read_state = load_read_state(reading, errors, stale_read)
 
     notes = []
     for path in sorted(NOTES.glob("*.md")):
@@ -181,6 +200,9 @@ def main():
     if warnings:
         print(f"Warning: {len(warnings)} of {len(companies)} companies have no sources: {', '.join(warnings)}")
 
+    if stale_read:
+        print(f"Note: read.json lists ids no longer in reading.json (kept, ignored): {', '.join(stale_read)}")
+
     if errors:
         print("Build failed:", file=sys.stderr)
         for e in errors:
@@ -193,6 +215,7 @@ def main():
         "companies": companies,
         "notes": notes,
         "reading": reading,
+        "read": read_state,
     }
     OUT.write_text("window.SEMIS = " + json.dumps(bundle, ensure_ascii=False) + ";\n", encoding="utf-8")
     print(f"Built {OUT.relative_to(ROOT)}: {len(layers)} layers, {len(companies)} companies, {len(notes)} notes, {len(reading['items'])} reading items")
