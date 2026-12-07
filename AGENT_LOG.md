@@ -4,7 +4,7 @@ Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `
 
 ## 2026-12-07 22:48 UTC — Cowork (main)
 
-Reading-queue ticks now save to the repo. The user runs `python3 scripts/serve.py`, which builds, serves the site on localhost:8000 and writes each tick or undo to `data/read.json` (`{"read": {id: "YYYY-MM-DD"}}`), then commits and pushes that file alone after 5 quiet seconds. Without the server, ticks fall back to the browser and move into the repo the next time the site is opened through `serve.py`. Added CLAUDE.md rule 8.
+Reading-queue ticks now save to the repo. The user runs `python3 scripts/serve.py`, which builds, serves the site on localhost:8000 and writes each tick or undo to `data/read.json` (`{"read": {id: "YYYY-MM-DD"}}`), then commits and pushes that file alone after 5 quiet seconds. If the server stops mid-session, ticks are held in the browser and saved to the repo on the next served visit; ticks made on `index.html` opened straight from disk stay in that browser. Added CLAUDE.md rule 8.
 
 Needs: Claude Code, start the site with `python3 scripts/serve.py` from now on. Before any commit, pull, since serve.py pushes on its own. Research can read `data/read.json` to see what's been read.
 

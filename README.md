@@ -8,7 +8,7 @@ A personal research tool that maps the semiconductor value chain (its layers, th
 python3 scripts/serve.py   # builds, opens http://localhost:8000, saves reading ticks to the repo
 ```
 
-`serve.py` writes each tick on the "Next to read" panel to `data/read.json`, then commits and pushes that file alone a few seconds later, so other devices and the other Claude sessions see it (`--no-push` keeps it local). Opening `index.html` directly still works after `python3 scripts/build.py`, but ticks made that way stay in that browser until you next open the site through `serve.py`.
+`serve.py` writes each tick on the "Next to read" panel to `data/read.json`, then commits and pushes that file alone a few seconds later, so other devices and the other Claude sessions see it (`--no-push` keeps it local). Opening `index.html` directly still works after `python3 scripts/build.py` and shows ticks already in the repo, but new ticks made that way stay in that browser and never reach the repo. If the server stops while the page is open, ticks are held in the browser and saved to the repo the next time the page is opened through `serve.py`.
 
 Re-run the build after pulling or after editing anything in `data/` or `notes/`.
 
