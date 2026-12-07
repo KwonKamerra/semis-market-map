@@ -16,7 +16,8 @@ DATA = ROOT / "data"
 NOTES = ROOT / "notes"
 OUT = DATA / "bundle.js"
 
-FILINGS = {"10-K", "20-F", "None (not an SEC filer)"}
+FILINGS = {"10-K", "20-F", "None (not an SEC filer)", "Private"}
+READING_REQUIRED = ("id", "doc", "title", "url", "why")
 DEAL_STATUSES = {"closed", "pending", "terminated", "blocked"}
 REQUIRED_NOTE_KEYS = ("title", "company", "doc", "date_read")
 SOURCED_DEAL_YEAR = 2025  # deals from this year on must carry a source
@@ -58,6 +59,63 @@ def check_url(url, where, errors):
         errors.append(f"{where}: URL must start with https:// (got {url!r})")
 
 
+def check_date(value, fmt, where, errors):
+    # strptime alone accepts "2026-1-1", so also require zero-padded fields.
+    shown = fmt.replace("%Y", "YYYY").replace("%m", "MM").replace("%d", "DD")
+    pattern = re.sub(r"[A-Z]", r"\\d", shown)
+    try:
+        ok = bool(re.fullmatch(pattern, str(value))) and bool(datetime.strptime(str(value), fmt))
+    except ValueError:
+        ok = False
+    if not ok:
+        errors.append(f"{where}: must be {shown} (got {value!r})")
+
+
+def check_private(c, errors):
+    """Spec company-fields-v2 3a: private companies carry a sourced last round."""
+    cid, priv = c.get("id"), c.get("private")
+    if c.get("filing") != "Private":
+        if priv is not None:
+            errors.append(f'{cid}: a `private` block needs filing "Private"')
+        return
+    rnd = (priv or {}).get("last_round") or {}
+    if not rnd.get("source"):
+        errors.append(f"{cid}: private companies need private.last_round.source")
+    else:
+        check_url(rnd["source"], f"{cid}: private.last_round.source", errors)
+    if "date" in rnd:
+        check_date(rnd["date"], "%Y-%m", f"{cid}: private.last_round.date", errors)
+    sec = (priv or {}).get("secondary")
+    if sec and "as_of" in sec:
+        check_date(sec["as_of"], "%Y-%m-%d", f"{cid}: private.secondary.as_of", errors)
+
+
+def load_reading(ids, errors):
+    """Spec company-fields-v2 3b: the reading queue research maintains in data/reading.json."""
+    path = DATA / "reading.json"
+    if not path.exists():
+        return {"updated": None, "items": []}
+    reading = load_json("reading.json")
+    if reading.get("updated"):
+        check_date(reading["updated"], "%Y-%m-%d", "reading.json: updated", errors)
+    seen_ids = set()
+    for i, item in enumerate(reading.get("items", [])):
+        where = f"reading.json: item {item.get('id') or i}"
+        for key in READING_REQUIRED:
+            if not item.get(key):
+                errors.append(f"{where}: missing {key}")
+        if item.get("id") in seen_ids:
+            errors.append(f"{where}: duplicate id")
+        seen_ids.add(item.get("id"))
+        if item.get("url"):
+            check_url(item["url"], where, errors)
+        if "company" in item and item["company"] not in ids:
+            errors.append(f"{where}: company {item['company']!r} is not an id in companies.json")
+        if "filed" in item:
+            check_date(item["filed"], "%Y-%m-%d", f"{where}: filed", errors)
+    return reading
+
+
 def main():
     errors = []
     warnings = []
@@ -97,11 +155,14 @@ def main():
                 check_url(d["source"], where, errors)
             elif isinstance(d.get("year"), int) and d["year"] >= SOURCED_DEAL_YEAR:
                 errors.append(f"{where}: deals from {SOURCED_DEAL_YEAR} on need a source")
+        check_private(c, errors)
         for w in c.get("watch", []):
             if not w.get("source"):
                 errors.append(f"{cid}: every watch item needs a source")
             else:
                 check_url(w["source"], f"{cid}: watch {w.get('date')}", errors)
+
+    reading = load_reading(seen, errors)
 
     notes = []
     for path in sorted(NOTES.glob("*.md")):
@@ -131,9 +192,10 @@ def main():
         "layers": layers,
         "companies": companies,
         "notes": notes,
+        "reading": reading,
     }
     OUT.write_text("window.SEMIS = " + json.dumps(bundle, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"Built {OUT.relative_to(ROOT)}: {len(layers)} layers, {len(companies)} companies, {len(notes)} notes")
+    print(f"Built {OUT.relative_to(ROOT)}: {len(layers)} layers, {len(companies)} companies, {len(notes)} notes, {len(reading['items'])} reading items")
     return 0
 
 

@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 22:04 UTC — Cowork (main)
+
+Shipped phase 3 of `docs/specs/company-fields-v2.md`, and built nothing from phase 2. 3a: `filing: "Private"` with a `private` block (the build requires an https `last_round.source`); a "Show private companies" toggle on the Map, layer and Companies pages, off by default and saved per browser. 3b: `data/reading.json` is validated and bundled, and a "Next to read" panel sits at the top of the Map page. Every spec done-criterion passed in a browser test using a throwaway private company and note. Also fixed: the Marvell–Lumentum deal source now points to the report that states the $115B enterprise value, because the 8-K doesn't; and build dates must be zero-padded (`2026-1-1` used to pass).
+
+Needs: Debrief chat should give each note the same `doc` and `period` as its `reading.json` item (e.g. `10-K`, `FY2026`), or the queue won't clear it automatically. Research can add private companies now.
+
 ## 2026-12-07 21:58 UTC — Cowork (research)
 
 The user dropped phase 2 of `docs/specs/company-fields-v2.md` (revenue, margins, market cap, competitors, control, deal terms, Deals view), so don't build it. I rewrote phase 3 as 3a, private companies hidden by default behind a remembered toggle, and 3b, a "Next to read" panel above the value chain on the Map page, with check-offs. I added `data/reading.json`, a 6-item queue; build.py doesn't read it yet. I updated `docs/RESEARCH_PLAN.md` to match and fixed the Skyworks–Qorvo S-4 date, which is 2025-12-23, not 2026-05-29.

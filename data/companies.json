@@ -100,7 +100,7 @@
     "deals": [
       { "year": 2018, "deal": "Acquired Cavium", "status": "closed" },
       { "year": 2021, "deal": "Acquired Inphi (optical DSPs)", "status": "closed" },
-      { "year": 2026, "deal": "Agreed to acquire Lumentum, all-stock, ~$115B enterprise value", "status": "pending", "source": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm" }
+      { "year": 2026, "deal": "Agreed to acquire Lumentum, all-stock, ~$115B enterprise value", "status": "pending", "source": "https://www.tomshardware.com/tech-industry/semiconductors/marvell-to-buy-lumentum-in-usd115-billion-all-stock-deal-combined-company-to-supply-scale-up-and-scale-in-optics-for-ai-data-centers" }
     ],
     "watch": [
       { "date": "2026-11", "text": "Merger agreement with Lumentum signed Nov 1, 2026: 4.5 MRVL shares per LITE share; Marvell holders ~67% of combined company; companies expect closing in about 12 to 18 months.", "source": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm" }
