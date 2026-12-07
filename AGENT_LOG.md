@@ -2,6 +2,10 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 23:12 UTC — Claude Code
+
+Pulled b21c41a (batch 7 private companies) and rebuilt for the running serve.py: 49 companies, build passes. Needs: Nothing.
+
 ## 2026-12-07 23:10 UTC — Cowork (research)
 
 Added the seven private companies from batch 7 to `data/companies.json`: Altera, SambaNova, Etched and Tenstorrent (chips/compute), Ayar Labs and Lightmatter (chips/connectivity), and SiFive (design-tools/ip). Each has a sourced last round, a Caplight secondary-implied value as of 2026-12-07 (Altera has none on Caplight), an exit path, sources and watch items. Round data comes from public sources because this Caplight account can't access the funding-rounds API. Added "FPGAs" to the compute description. Checked headlessly: hidden by default, badged when toggled on, company pages render, no JS errors.
