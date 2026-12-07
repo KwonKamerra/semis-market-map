@@ -14,7 +14,7 @@ Re-run the build after pulling or after editing anything in `data/` or `notes/`.
 ## Layout
 
 - `data/layers.json`: the six layers, their sub-segments, dynamics, and a `view` field for my own take (blank until I write it).
-- `data/companies.json`: one entry per company. Facts only; every `watch` item carries a source URL.
+- `data/companies.json`: one entry per company. Facts only. `sources` lists the URLs behind an entry; every `watch` item and every deal from 2025 on must carry a `source` (https). See `docs/specs/company-fields-v2.md` for the full field list.
 - `notes/`: one markdown file per document read. Start from `notes/_template.md`.
 - `scripts/build.py`: validates everything and bundles it for the site. A failed check means nothing is written.
 - `index.html`, `assets/`: the static site (Map, Companies, Reading log). Markdown libraries are vendored in `assets/vendor/`.

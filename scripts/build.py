@@ -19,6 +19,7 @@ OUT = DATA / "bundle.js"
 FILINGS = {"10-K", "20-F", "None (not an SEC filer)"}
 DEAL_STATUSES = {"closed", "pending", "terminated", "blocked"}
 REQUIRED_NOTE_KEYS = ("title", "company", "doc", "date_read")
+SOURCED_DEAL_YEAR = 2025  # deals from this year on must carry a source
 FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?(.*)\Z", re.S)
 
 
@@ -52,8 +53,14 @@ def parse_note(path):
     return meta, None
 
 
+def check_url(url, where, errors):
+    if not isinstance(url, str) or not url.startswith("https://"):
+        errors.append(f"{where}: URL must start with https:// (got {url!r})")
+
+
 def main():
     errors = []
+    warnings = []
     layers = load_json("layers.json")
     companies = load_json("companies.json")
 
@@ -75,12 +82,26 @@ def main():
                 errors.append(f"{cid}: unknown also_in {extra!r}")
         if c.get("filing") not in FILINGS:
             errors.append(f"{cid}: filing must be one of {sorted(FILINGS)}")
+        sources = c.get("sources") or []
+        if not sources:
+            warnings.append(cid)
+        for i, src in enumerate(sources):
+            if not src.get("label"):
+                errors.append(f"{cid}: sources[{i}] needs a label")
+            check_url(src.get("url"), f"{cid}: sources[{i}]", errors)
         for d in c.get("deals", []):
+            where = f"{cid}: deal {d.get('year')} {d.get('deal', '')[:40]!r}"
             if d.get("status") not in DEAL_STATUSES:
-                errors.append(f"{cid}: deal status {d.get('status')!r} not in {sorted(DEAL_STATUSES)}")
+                errors.append(f"{where}: status {d.get('status')!r} not in {sorted(DEAL_STATUSES)}")
+            if "source" in d:
+                check_url(d["source"], where, errors)
+            elif isinstance(d.get("year"), int) and d["year"] >= SOURCED_DEAL_YEAR:
+                errors.append(f"{where}: deals from {SOURCED_DEAL_YEAR} on need a source")
         for w in c.get("watch", []):
             if not w.get("source"):
                 errors.append(f"{cid}: every watch item needs a source")
+            else:
+                check_url(w["source"], f"{cid}: watch {w.get('date')}", errors)
 
     notes = []
     for path in sorted(NOTES.glob("*.md")):
@@ -95,6 +116,9 @@ def main():
             continue
         notes.append(meta)
     notes.sort(key=lambda n: (n["date_read"], n["slug"]), reverse=True)
+
+    if warnings:
+        print(f"Warning: {len(warnings)} of {len(companies)} companies have no sources: {', '.join(warnings)}")
 
     if errors:
         print("Build failed:", file=sys.stderr)

@@ -5,7 +5,7 @@
     "model": "EDA / IP", "filing": "10-K", "fye": "Saturday nearest Oct 31",
     "what": "Largest EDA software vendor; also the largest licensor of interface IP. Since acquiring Ansys, also sells physics simulation software.",
     "why": "Half of the EDA duopoly. Its results show how much chip design activity is happening across the industry.",
-    "deals": [{ "year": 2025, "deal": "Acquired Ansys (simulation software)", "status": "closed" }],
+    "deals": [{ "year": 2025, "deal": "Acquired Ansys (simulation software)", "status": "closed", "source": "https://www.sec.gov/Archives/edgar/data/883241/000114036125026139/ef20051970_ex99-1.htm" }],
     "watch": []
   },
   {
@@ -58,7 +58,7 @@
     "why": "The main merchant challenger to NVIDIA in AI accelerators and to Intel in CPUs.",
     "deals": [
       { "year": 2022, "deal": "Acquired Xilinx (FPGAs)", "status": "closed" },
-      { "year": 2025, "deal": "Acquired ZT Systems (AI rack design)", "status": "closed" }
+      { "year": 2025, "deal": "Acquired ZT Systems (AI rack design)", "status": "closed", "source": "https://www.globenewswire.com/news-release/2025/03/31/3052295/0/en/AMD-Completes-Acquisition-of-ZT-Systems.html" }
     ],
     "watch": []
   },
@@ -72,7 +72,7 @@
       { "year": 2015, "deal": "Acquired Altera (FPGAs)", "status": "closed" },
       { "year": 2017, "deal": "Acquired Mobileye (driver assistance)", "status": "closed" },
       { "year": 2023, "deal": "Acquisition of Tower Semiconductor", "status": "terminated" },
-      { "year": 2025, "deal": "Sold 51% of Altera; Altera deconsolidated", "status": "closed" }
+      { "year": 2025, "deal": "Sold 51% of Altera; Altera deconsolidated", "status": "closed", "source": "https://www.businesswire.com/news/home/20250915168341/en" }
     ],
     "watch": []
   },
@@ -100,7 +100,7 @@
     "deals": [
       { "year": 2018, "deal": "Acquired Cavium", "status": "closed" },
       { "year": 2021, "deal": "Acquired Inphi (optical DSPs)", "status": "closed" },
-      { "year": 2026, "deal": "Agreed to acquire Lumentum, all-stock, ~$115B enterprise value", "status": "pending" }
+      { "year": 2026, "deal": "Agreed to acquire Lumentum, all-stock, ~$115B enterprise value", "status": "pending", "source": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm" }
     ],
     "watch": [
       { "date": "2026-11", "text": "Merger agreement with Lumentum signed Nov 1, 2026: 4.5 MRVL shares per LITE share; Marvell holders ~67% of combined company; companies expect closing in about 12 to 18 months.", "source": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm" }
@@ -164,7 +164,7 @@
     "why": "The benchmark analog company. Its heavy fab investment is a long-term bet on owning low-cost capacity.",
     "deals": [
       { "year": 2011, "deal": "Acquired National Semiconductor", "status": "closed" },
-      { "year": 2026, "deal": "Agreed to acquire Silicon Labs, all cash, ~$7.5B enterprise value", "status": "pending" }
+      { "year": 2026, "deal": "Agreed to acquire Silicon Labs, all cash, ~$7.5B enterprise value", "status": "pending", "source": "https://investor.ti.com/node/37826" }
     ],
     "watch": [
       { "date": "2026-02", "text": "Silicon Labs deal announced at $231/share in cash; expected to close in the first half of 2027.", "source": "https://investor.ti.com/node/37826" }
@@ -200,7 +200,7 @@
     "model": "IDM", "filing": "20-F", "fye": "Dec 31",
     "what": "Analog, power (including silicon carbide), MEMS sensors and microcontrollers; heavily exposed to automotive and industrial.",
     "why": "European IDM with large auto exposure. Files a 20-F under US GAAP, so it is easy to compare with US peers.",
-    "deals": [{ "year": 2026, "deal": "Acquired NXP's MEMS sensors business", "status": "closed" }],
+    "deals": [{ "year": 2026, "deal": "Acquired NXP's MEMS sensors business", "status": "closed", "source": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000005/st_nxpmemsclosingxprxfinal.htm" }],
     "watch": []
   },
   {
@@ -212,7 +212,7 @@
     "deals": [
       { "year": 2015, "deal": "Acquired Freescale", "status": "closed" },
       { "year": 2018, "deal": "Qualcomm's acquisition of NXP (NXP as target)", "status": "terminated" },
-      { "year": 2026, "deal": "Sold MEMS sensors business to STMicroelectronics", "status": "closed" }
+      { "year": 2026, "deal": "Sold MEMS sensors business to STMicroelectronics", "status": "closed", "source": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000005/st_nxpmemsclosingxprxfinal.htm" }
     ],
     "watch": []
   },
@@ -347,7 +347,7 @@
     "model": "Foundry", "filing": "20-F", "fye": "Dec 31",
     "what": "Specialty and mature-node foundry (RF, auto, power, silicon photonics). Majority owned by Mubadala.",
     "why": "The largest US-headquartered pure-play foundry. Shows the economics of not competing at the leading edge.",
-    "deals": [{ "year": 2025, "deal": "Acquired MIPS (RISC-V CPU IP)", "status": "closed" }],
+    "deals": [{ "year": 2025, "deal": "Acquired MIPS (RISC-V CPU IP)", "status": "closed", "source": "https://www.globenewswire.com/news-release/2025/08/14/3133393/0/en/GlobalFoundries-Completes-Acquisition-of-MIPS.html" }],
     "watch": []
   },
   {

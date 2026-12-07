@@ -160,6 +160,10 @@ a.chip:hover { border-color: var(--c, var(--accent)); }
 .deals { width: 100%; border-collapse: collapse; font-size: 13px; }
 .deals td { padding: 11px 6px; border-bottom: 1px solid var(--border); color: var(--text2); }
 .deals td:first-child { font-family: var(--mono); font-size: 11px; color: var(--text3); width: 64px; }
+.deal-src { width: 90px; text-align: right; }
+.deal-src a { font-family: var(--mono); font-size: 10px; color: var(--text3); }
+.deal-src a:hover { color: var(--accent); }
+.sources { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text2); }
 .status { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid; border-radius: 3px; padding: 2px 6px; }
 .status.closed { color: var(--read); }
 .status.pending { color: var(--pending); }

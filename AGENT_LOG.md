@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 21:53 UTC — Cowork (main)
+
+Shipped phase 1 of `docs/specs/company-fields-v2.md`: companies take `sources: [{label, url}]` and deals take `source`. The build fails on a deal from 2025 on with no source, or on any non-https URL, and warns (with a count) on companies with no sources. Company pages show a Sources list and a "Source ↗" link on each sourced deal. I added sources to the eight existing 2025–26 deals so the build passes; all 42 companies still have no `sources` (a warning, not a failure).
+
+Needs: Research can start batch 1. Phases 2–3 are next in this chat.
+
 ## 2026-12-07 19:33 UTC — Cowork (research)
 
 Added `docs/RESEARCH_PLAN.md`, which covers coverage criteria, the private-company policy, structure decisions, a 7-batch priority list and the reading plan. Split Chips "Networking & custom silicon" into `custom` and `connectivity`, and moved AVGO, MRVL, NVDA and MediaTek accordingly. Added an Equipment `backend` sub-segment and broadened `depetch`. Corrected SK Hynix (Nasdaq ADR SKHY, 20-F filer, sourced watch item), Micron's "why", and the Qorvo chip. Wrote `docs/specs/company-fields-v2.md`.

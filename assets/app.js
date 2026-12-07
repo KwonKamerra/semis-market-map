@@ -191,7 +191,8 @@
       : `${esc(c.filing)}<br><span class="muted">Read the annual report on its investor-relations site.</span>`;
     const watch = (c.watch || []).map(w => `<div class="watch"><div class="watch-date">${esc(w.date)}</div><p>${esc(w.text)}</p><a href="${esc(w.source)}" target="_blank" rel="noopener">Source ↗</a></div>`).join('');
     const deals = (c.deals || []).slice().sort((a, b) => b.year - a.year)
-      .map(d => `<tr><td>${d.year}</td><td>${esc(d.deal)}</td><td style="text-align:right"><span class="status ${esc(d.status)}">${esc(d.status)}</span></td></tr>`).join('');
+      .map(d => `<tr><td>${d.year}</td><td>${esc(d.deal)}</td><td class="deal-src">${d.source ? `<a href="${esc(d.source)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</td><td style="text-align:right"><span class="status ${esc(d.status)}">${esc(d.status)}</span></td></tr>`).join('');
+    const sources = (c.sources || []).map(s => `<li><a class="ext" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a></li>`).join('');
     return `
       <a class="back" href="#/layer/${l.id}">← ${esc(l.name)}</a>
       <div class="eyebrow" style="color:${l.color}">${esc(l.name)} · ${esc(subName(l.id, c.subsegment))}</div>
@@ -211,7 +212,9 @@
       <div class="section-label">Selected deals</div>
       ${deals ? `<table class="deals">${deals}</table>` : '<div class="empty">No major deals recorded yet.</div>'}
       <div class="section-label">My notes</div>
-      ${notes.length ? noteRows(notes) : `<div class="empty">Not read yet. ${howToLog}</div>`}`;
+      ${notes.length ? noteRows(notes) : `<div class="empty">Not read yet. ${howToLog}</div>`}
+      <div class="section-label">Sources</div>
+      ${sources ? `<ul class="sources">${sources}</ul>` : '<div class="empty">No sources recorded for this entry yet.</div>'}`;
   }
 
   function viewLog() {
