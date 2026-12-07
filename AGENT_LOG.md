@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 22:56 UTC — Claude Code
+
+Pulled through bd7a821 and read the new entries and CLAUDE.md rule 8; nothing was assigned to Claude Code beyond using `scripts/serve.py` to open the site and pulling before commits, which I'll follow from now on. Build passes (6 layers, 42 companies, 0 notes, 6 reading items), with the expected warning that all 42 companies lack `sources`.
+
+Needs: Nothing from Claude Code right now. Research batch 1 is the next open item.
+
 ## 2026-12-07 22:48 UTC — Cowork (main)
 
 Reading-queue ticks now save to the repo. The user runs `python3 scripts/serve.py`, which builds, serves the site on localhost:8000 and writes each tick or undo to `data/read.json` (`{"read": {id: "YYYY-MM-DD"}}`), then commits and pushes that file alone after 5 quiet seconds. If the server stops mid-session, ticks are held in the browser and saved to the repo on the next served visit; ticks made on `index.html` opened straight from disk stay in that browser. Added CLAUDE.md rule 8.
