@@ -1,0 +1,238 @@
+[
+  {
+    "id": "design-tools",
+    "num": "01",
+    "name": "Design Tools & IP",
+    "color": "#c8f135",
+    "tagline": "The software and licensed building blocks every chip starts from.",
+    "description": "Before anything is manufactured, a chip is designed, simulated and verified in electronic design automation (EDA) software, and usually assembled partly from pre-built, licensed blocks (CPU cores, memory and interface circuits). This layer is small in revenue but sits upstream of every chip in every other layer.",
+    "connects": {
+      "upstream": "Engineering talent and compute. Very little physical supply chain.",
+      "downstream": "Every chip designer in Layer 2. Foundries in Layer 4 certify EDA tool flows and IP for each manufacturing process."
+    },
+    "subsegments": [
+      {
+        "id": "eda",
+        "name": "EDA software",
+        "desc": "Software to design, simulate, verify and prepare chips for manufacturing. Synopsys and Cadence dominate; Siemens EDA (inside Siemens, not separately listed) is the third major player.",
+        "others": ["Siemens EDA"]
+      },
+      {
+        "id": "ip",
+        "name": "Semiconductor IP",
+        "desc": "Licensed designs that chipmakers integrate instead of building themselves: CPU cores, memory interfaces, high-speed I/O. Revenue usually comes from an upfront license plus a per-chip royalty, so it grows with both design activity and shipped units.",
+        "others": ["Cadence and Synopsys IP units"]
+      }
+    ],
+    "dynamics": [
+      { "title": "A toll on every new design", "desc": "EDA spend tracks the number and complexity of chip designs (customers' R&D budgets), not unit volumes, so it is less cyclical than chip sales." },
+      { "title": "High switching costs", "desc": "Engineers are trained on specific tools, and tool flows are certified with each foundry process. Displacing an incumbent is slow even when a rival is better." },
+      { "title": "A policy lever", "desc": "Because nobody designs advanced chips without it, EDA has been used in US export controls; in 2025 US rules briefly restricted EDA sales to China before the restriction was lifted." }
+    ],
+    "view": ""
+  },
+  {
+    "id": "chips",
+    "num": "02",
+    "name": "Chip Companies",
+    "color": "#fb923c",
+    "tagline": "The companies that design and sell chips: fabless and integrated (IDM).",
+    "description": "Fabless companies design chips and outsource manufacturing to foundries (Layer 4). Integrated device manufacturers (IDMs) design and run their own fabs. This layer holds most of the industry's revenue and profit, and most of the 10-Ks you will read.",
+    "connects": {
+      "upstream": "Design tools and IP (Layer 1); foundries (Layer 4) for fabless companies; equipment and materials (Layer 3) for IDMs; packaging (Layer 5).",
+      "downstream": "End markets (Layer 6): hyperscalers, phone and PC makers, automakers, industrial customers, often through distributors."
+    },
+    "subsegments": [
+      {
+        "id": "compute",
+        "name": "Compute & AI accelerators",
+        "desc": "GPUs, CPUs and AI accelerators for data centers and PCs. The AI data-center build-out has made this the largest profit pool in the industry.",
+        "others": []
+      },
+      {
+        "id": "networking",
+        "name": "Networking & custom silicon",
+        "desc": "Switching, interconnect and optical-link chips that connect accelerators, plus custom AI chips (ASICs) co-designed with hyperscalers.",
+        "others": ["Astera Labs", "Credo"]
+      },
+      {
+        "id": "mobile",
+        "name": "Mobile & connectivity",
+        "desc": "Smartphone processors (SoCs), modems and RF chips. Mature unit market; Apple designs its own processors (see Layer 6).",
+        "others": ["Skyworks", "Qorvo"]
+      },
+      {
+        "id": "memory",
+        "name": "Memory",
+        "desc": "DRAM (including high-bandwidth memory, HBM, stacked next to AI accelerators) and NAND flash. Three companies make nearly all DRAM; pricing behaves like a commodity.",
+        "others": ["Kioxia", "SanDisk", "CXMT"]
+      },
+      {
+        "id": "analog",
+        "name": "Analog, power & embedded",
+        "desc": "Power management, data converters, sensors and microcontrollers for cars, factories and devices. Thousands of products and customers, long product lives, and mostly in-house fabs.",
+        "others": ["Renesas", "Silicon Labs"]
+      }
+    ],
+    "dynamics": [
+      { "title": "Fabless vs IDM", "desc": "Fabless companies avoid fab capex but depend on TSMC's capacity and pricing. IDMs control supply but carry fixed costs, so their margins swing with factory utilization. Read gross margin alongside utilization commentary." },
+      { "title": "AI is the growth engine, and customers are concentrated", "desc": "Accelerators, networking and HBM are driven by a handful of hyperscaler buyers. Check customer-concentration disclosures in each 10-K." },
+      { "title": "Memory is the most cyclical", "desc": "Prices swing with supply and demand, so profits can move from losses to records within two years. Inventory levels and pricing commentary matter more than unit growth." },
+      { "title": "Analog and embedded run on a different clock", "desc": "Broad customer bases and long design cycles, but sales through distributors create inventory cycles that can mask real end demand." }
+    ],
+    "view": ""
+  },
+  {
+    "id": "equipment",
+    "num": "03",
+    "name": "Equipment & Materials",
+    "color": "#60a5fa",
+    "tagline": "The machines and consumables that make chips.",
+    "description": "Most of a fab's capital spending goes to equipment. Each process step (lithography, deposition, etch, inspection, test) has only a few qualified suppliers, and materials (silicon wafers, specialty chemicals, gases) are similarly concentrated.",
+    "connects": {
+      "upstream": "Precision component suppliers (optics, lasers, vacuum and motion systems).",
+      "downstream": "Foundries (Layer 4) and IDMs and memory makers (Layer 2). Their capex plans are this layer's demand."
+    },
+    "subsegments": [
+      {
+        "id": "litho",
+        "name": "Lithography",
+        "desc": "Prints circuit patterns onto wafers. ASML is the only supplier of extreme-ultraviolet (EUV) scanners needed for the most advanced nodes.",
+        "others": ["Canon", "Nikon"]
+      },
+      {
+        "id": "depetch",
+        "name": "Deposition & etch",
+        "desc": "Adds and removes thin layers of material, hundreds of times per wafer. The largest equipment category by spend.",
+        "others": []
+      },
+      {
+        "id": "process-control",
+        "name": "Process control & inspection",
+        "desc": "Measures wafers and finds defects so fabs can raise yields.",
+        "others": ["Onto Innovation", "Nova"]
+      },
+      {
+        "id": "test",
+        "name": "Test equipment",
+        "desc": "Tests chips at the wafer stage and after packaging. Demand rises with chip complexity, especially AI accelerators and HBM.",
+        "others": []
+      },
+      {
+        "id": "materials",
+        "name": "Materials & wafers",
+        "desc": "Silicon wafers, specialty chemicals, gases, filters and consumables. Volume-driven: consumed with every wafer processed.",
+        "others": ["SUMCO", "SK Siltron"]
+      }
+    ],
+    "dynamics": [
+      { "title": "Demand = customers' capex", "desc": "Revenue follows foundry, logic and memory capex plans. Read TSMC, Samsung and Micron capex guidance to forecast this layer." },
+      { "title": "An oligopoly at every step", "desc": "Decades of process know-how, heavy R&D and long qualification cycles keep the number of suppliers per step small." },
+      { "title": "Installed base and services", "desc": "Servicing and upgrading tools already in fabs is a growing, steadier revenue stream than new-tool sales." },
+      { "title": "China and export controls", "desc": "China has been a large customer, and US, Dutch and Japanese rules restrict sales of advanced tools there. Track China revenue share in each filing." }
+    ],
+    "view": ""
+  },
+  {
+    "id": "foundry",
+    "num": "04",
+    "name": "Foundry",
+    "color": "#f472b6",
+    "tagline": "Contract manufacturers that fabricate chips designed by others.",
+    "description": "Foundries turn designs into wafers. Leading-edge logic, the most advanced manufacturing processes, is concentrated in very few companies; older (mature) nodes are more competitive and serve auto, industrial, RF and power chips.",
+    "connects": {
+      "upstream": "Equipment and materials (Layer 3); certified design flows and IP (Layer 1).",
+      "downstream": "Fabless chip companies (Layer 2); wafers go on to packaging and test (Layer 5)."
+    },
+    "subsegments": [
+      {
+        "id": "leading-edge",
+        "name": "Leading-edge logic",
+        "desc": "The most advanced nodes, used for AI accelerators, smartphone processors and CPUs. TSMC leads; Samsung Foundry and Intel Foundry are trying to compete.",
+        "others": ["Samsung Foundry", "Intel Foundry"]
+      },
+      {
+        "id": "mature",
+        "name": "Mature & specialty nodes",
+        "desc": "Older processes and specialty technologies (RF, power, embedded memory). Capacity additions in China are a key pricing pressure.",
+        "others": ["Tower Semiconductor", "Hua Hong", "SkyWater"]
+      }
+    ],
+    "dynamics": [
+      { "title": "Scale decides who can stay at the leading edge", "desc": "A leading-edge fab costs tens of billions of dollars, and only a company with enough customer demand to fill it can keep investing node after node." },
+      { "title": "Mutual dependence", "desc": "The largest fabless companies depend on TSMC for supply, and TSMC depends on a few of them for a large share of revenue. Both sides disclose this concentration." },
+      { "title": "Geopolitics", "desc": "Leading-edge capacity is concentrated in Taiwan. Government subsidies (such as the US CHIPS Act) fund new fabs elsewhere, and China is building domestic capacity under export restrictions." }
+    ],
+    "view": ""
+  },
+  {
+    "id": "packaging",
+    "num": "05",
+    "name": "Packaging & Test",
+    "color": "#a78bfa",
+    "tagline": "Cutting, packaging and testing finished chips, and stacking them together.",
+    "description": "After fabrication, wafers are diced, packaged and tested. Traditionally this was lower-margin outsourced work done by OSATs (outsourced semiconductor assembly and test). Advanced packaging, which places several chips (for example a GPU and HBM stacks) side by side or on top of each other, has become a bottleneck for AI accelerators.",
+    "connects": {
+      "upstream": "Wafers from foundries (Layer 4) and memory makers (Layer 2); substrates and materials (Layer 3).",
+      "downstream": "Finished chips ship back to chip companies (Layer 2) and on to systems builders (Layer 6)."
+    },
+    "subsegments": [
+      {
+        "id": "osat",
+        "name": "Outsourced assembly & test (OSAT)",
+        "desc": "Contract packaging and test at scale. Asia-centric, capital-intensive, historically lower-margin.",
+        "others": ["JCET", "Powertech"]
+      },
+      {
+        "id": "advanced",
+        "name": "Advanced packaging",
+        "desc": "2.5D and 3D integration (such as TSMC's CoWoS) that connects processors and memory with very high bandwidth. Foundries and OSATs both compete here.",
+        "others": ["TSMC (CoWoS)", "Intel (Foveros, EMIB)"]
+      }
+    ],
+    "dynamics": [
+      { "title": "From commodity to bottleneck", "desc": "AI accelerators need logic and HBM packaged together, and advanced-packaging capacity has at times limited how many accelerators could ship." },
+      { "title": "Foundries moving in", "desc": "TSMC and Intel offer advanced packaging themselves, competing with OSATs for the highest-value work." },
+      { "title": "Substrates and components", "desc": "Packaging substrates and related materials can constrain output even when wafer and packaging capacity exist." }
+    ],
+    "view": ""
+  },
+  {
+    "id": "end-markets",
+    "num": "06",
+    "name": "End Markets",
+    "color": "#94a3b8",
+    "tagline": "Who buys chips and why. Demand here drives everything upstream.",
+    "description": "This layer is the demand side, not a supplier layer. Data centers (AI) drive most of the industry's growth; smartphones and PCs are large but mature; automotive and industrial grow through more chip content per unit. The biggest buyers increasingly design their own chips.",
+    "connects": {
+      "upstream": "Everything. Capex and unit forecasts here set orders for Layers 2 through 5.",
+      "downstream": "Consumers and enterprises."
+    },
+    "subsegments": [
+      {
+        "id": "data-center",
+        "name": "Data center & AI",
+        "desc": "Hyperscalers buying accelerators, CPUs, networking and memory, and designing custom chips of their own (mostly with partners such as Broadcom and Marvell).",
+        "others": ["Oracle", "CoreWeave"]
+      },
+      {
+        "id": "devices",
+        "name": "Smartphones & PCs",
+        "desc": "Large, mature unit markets. Growth comes from upgrade cycles and more silicon per device.",
+        "others": ["Samsung (devices)", "Lenovo", "Xiaomi"]
+      },
+      {
+        "id": "auto-industrial",
+        "name": "Automotive & industrial",
+        "desc": "Electrification, driver assistance and factory automation raise chip content per vehicle or machine. Served mostly by Layer 2's analog and embedded companies.",
+        "others": ["Tesla", "Toyota", "Bosch"]
+      }
+    ],
+    "dynamics": [
+      { "title": "Capex is the signal", "desc": "Hyperscaler capex guidance is the most-watched demand indicator for AI chips. Read it in their 10-Qs and earnings calls." },
+      { "title": "Customers becoming competitors", "desc": "Google (TPU), Amazon (Trainium), Microsoft (Maia) and Meta (MTIA) design their own accelerators, shifting spend from merchant GPUs toward custom-silicon partners." },
+      { "title": "Content per unit", "desc": "In auto and industrial, growth comes from more chips per car or machine rather than more units." }
+    ],
+    "view": ""
+  }
+]

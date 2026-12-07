@@ -1,0 +1,434 @@
+[
+  {
+    "id": "snps", "name": "Synopsys", "ticker": "SNPS", "exchange": "Nasdaq", "hq": "Sunnyvale, CA, US",
+    "layer": "design-tools", "subsegment": "eda", "also_in": ["design-tools/ip"],
+    "model": "EDA / IP", "filing": "10-K", "fye": "Saturday nearest Oct 31",
+    "what": "Largest EDA software vendor; also the largest licensor of interface IP. Since acquiring Ansys, also sells physics simulation software.",
+    "why": "Half of the EDA duopoly. Its results show how much chip design activity is happening across the industry.",
+    "deals": [{ "year": 2025, "deal": "Acquired Ansys (simulation software)", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "cdns", "name": "Cadence Design Systems", "ticker": "CDNS", "exchange": "Nasdaq", "hq": "San Jose, CA, US",
+    "layer": "design-tools", "subsegment": "eda", "also_in": ["design-tools/ip"],
+    "model": "EDA / IP", "filing": "10-K", "fye": "Saturday nearest Dec 31",
+    "what": "EDA software (strongest in analog/custom design and verification hardware), plus IP and system simulation.",
+    "why": "The other half of the EDA duopoly. Compare its growth and margins with Synopsys.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "arm", "name": "Arm Holdings", "ticker": "ARM", "exchange": "Nasdaq", "hq": "Cambridge, UK",
+    "layer": "design-tools", "subsegment": "ip", "also_in": [],
+    "model": "EDA / IP", "filing": "20-F", "fye": "Mar 31",
+    "what": "Licenses CPU architectures and core designs; earns license fees plus a royalty on every chip shipped. Majority owned by SoftBank.",
+    "why": "Its CPU designs are in nearly every smartphone and increasingly in data-center CPUs. The clearest example of the license-plus-royalty model.",
+    "deals": [{ "year": 2022, "deal": "NVIDIA's acquisition of Arm (Arm as target)", "status": "terminated" }],
+    "watch": []
+  },
+  {
+    "id": "rmbs", "name": "Rambus", "ticker": "RMBS", "exchange": "Nasdaq", "hq": "San Jose, CA, US",
+    "layer": "design-tools", "subsegment": "ip", "also_in": ["chips/memory"],
+    "model": "EDA / IP", "filing": "10-K", "fye": "Dec 31",
+    "what": "Memory-interface chips for server memory modules, plus interface and security IP licensing.",
+    "why": "A small-cap way to see server memory cycles and IP licensing in one filing.",
+    "deals": [],
+    "watch": []
+  },
+
+  {
+    "id": "nvda", "name": "NVIDIA", "ticker": "NVDA", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
+    "layer": "chips", "subsegment": "compute", "also_in": ["chips/networking"],
+    "model": "Fabless", "filing": "10-K", "fye": "Last Sunday of January",
+    "what": "GPUs and full AI data-center systems (accelerators, networking, software such as CUDA). Manufactured mostly by TSMC.",
+    "why": "The center of AI hardware demand. Its guidance moves suppliers across every other layer.",
+    "deals": [
+      { "year": 2020, "deal": "Acquired Mellanox (networking)", "status": "closed" },
+      { "year": 2022, "deal": "Acquisition of Arm", "status": "terminated" }
+    ],
+    "watch": [
+      { "date": "2026-11", "text": "Jensen Huang resigned as CEO and director; CFO Colette Kress named interim CEO; Harvey C. Jones named board chair.", "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm" }
+    ]
+  },
+  {
+    "id": "amd", "name": "AMD", "ticker": "AMD", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
+    "layer": "chips", "subsegment": "compute", "also_in": [],
+    "model": "Fabless", "filing": "10-K", "fye": "Last Saturday of December",
+    "what": "CPUs (EPYC, Ryzen), data-center GPUs (Instinct), FPGAs and embedded chips. Manufactured mostly by TSMC.",
+    "why": "The main merchant challenger to NVIDIA in AI accelerators and to Intel in CPUs.",
+    "deals": [
+      { "year": 2022, "deal": "Acquired Xilinx (FPGAs)", "status": "closed" },
+      { "year": 2025, "deal": "Acquired ZT Systems (AI rack design)", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "intc", "name": "Intel", "ticker": "INTC", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
+    "layer": "chips", "subsegment": "compute", "also_in": ["foundry/leading-edge", "packaging/advanced"],
+    "model": "IDM", "filing": "10-K", "fye": "Last Saturday of December",
+    "what": "PC and server CPUs (Intel Products) plus a contract-manufacturing business (Intel Foundry), reported as separate segments.",
+    "why": "The test case for whether a US company can compete with TSMC at the leading edge.",
+    "deals": [
+      { "year": 2015, "deal": "Acquired Altera (FPGAs)", "status": "closed" },
+      { "year": 2017, "deal": "Acquired Mobileye (driver assistance)", "status": "closed" },
+      { "year": 2023, "deal": "Acquisition of Tower Semiconductor", "status": "terminated" },
+      { "year": 2025, "deal": "Sold 51% of Altera; Altera deconsolidated", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "avgo", "name": "Broadcom", "ticker": "AVGO", "exchange": "Nasdaq", "hq": "Palo Alto, CA, US",
+    "layer": "chips", "subsegment": "networking", "also_in": [],
+    "model": "Fabless", "filing": "10-K", "fye": "Sunday closest to Oct 31",
+    "what": "Networking and custom AI chips (ASICs) for hyperscalers, broadband and wireless chips, plus a large infrastructure-software business (VMware).",
+    "why": "The leading custom-silicon partner for hyperscalers, and the industry's most active large-scale acquirer.",
+    "deals": [
+      { "year": 2016, "deal": "Avago acquired Broadcom Corp.", "status": "closed" },
+      { "year": 2018, "deal": "Hostile bid for Qualcomm", "status": "blocked" },
+      { "year": 2018, "deal": "Acquired CA Technologies", "status": "closed" },
+      { "year": 2019, "deal": "Acquired Symantec enterprise security", "status": "closed" },
+      { "year": 2023, "deal": "Acquired VMware", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "mrvl", "name": "Marvell Technology", "ticker": "MRVL", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
+    "layer": "chips", "subsegment": "networking", "also_in": [],
+    "model": "Fabless", "filing": "10-K", "fye": "Saturday nearest Jan 31",
+    "what": "Data-center connectivity (optical DSPs, switching), custom AI chips, and storage chips.",
+    "why": "A leading custom-silicon partner to hyperscalers, now acquiring Lumentum to add optical components.",
+    "deals": [
+      { "year": 2018, "deal": "Acquired Cavium", "status": "closed" },
+      { "year": 2021, "deal": "Acquired Inphi (optical DSPs)", "status": "closed" },
+      { "year": 2026, "deal": "Agreed to acquire Lumentum, all-stock, ~$115B enterprise value", "status": "pending" }
+    ],
+    "watch": [
+      { "date": "2026-11", "text": "Merger agreement with Lumentum signed Nov 1, 2026: 4.5 MRVL shares per LITE share; Marvell holders ~67% of combined company; companies expect closing in about 12 to 18 months.", "source": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm" }
+    ]
+  },
+  {
+    "id": "qcom", "name": "Qualcomm", "ticker": "QCOM", "exchange": "Nasdaq", "hq": "San Diego, CA, US",
+    "layer": "chips", "subsegment": "mobile", "also_in": [],
+    "model": "Fabless", "filing": "10-K", "fye": "Last Sunday of September",
+    "what": "Smartphone processors and modems (QCT) plus wireless patent licensing (QTL); expanding into PCs, autos and data center.",
+    "why": "Shows how a chip business and a licensing business coexist, and how customer concentration (Apple) plays out.",
+    "deals": [
+      { "year": 2018, "deal": "Acquisition of NXP", "status": "terminated" },
+      { "year": 2021, "deal": "Acquired Nuvia (CPU design)", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "mediatek", "name": "MediaTek", "ticker": "2454.TW", "exchange": "Taiwan Stock Exchange", "hq": "Hsinchu, Taiwan",
+    "layer": "chips", "subsegment": "mobile", "also_in": [],
+    "model": "Fabless", "filing": "None (not an SEC filer)", "fye": "Dec 31",
+    "what": "Smartphone, TV and connectivity chips; growing custom-ASIC work.",
+    "why": "Qualcomm's main competitor in smartphone processors, especially outside premium phones.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "mu", "name": "Micron Technology", "ticker": "MU", "exchange": "Nasdaq", "hq": "Boise, ID, US",
+    "layer": "chips", "subsegment": "memory", "also_in": [],
+    "model": "IDM", "filing": "10-K", "fye": "Thursday closest to Aug 31",
+    "what": "DRAM (including HBM) and NAND flash; designs and manufactures in its own fabs.",
+    "why": "The only US-listed DRAM maker. Its 10-K is the best way to learn the memory cycle.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "samsung", "name": "Samsung Electronics", "ticker": "005930.KS", "exchange": "Korea Exchange", "hq": "Suwon, South Korea",
+    "layer": "chips", "subsegment": "memory", "also_in": ["foundry/leading-edge", "end-markets/devices"],
+    "model": "IDM", "filing": "None (not an SEC filer)", "fye": "Dec 31",
+    "what": "Largest memory maker, a leading-edge foundry, and a major phone and consumer-electronics brand, all in one company.",
+    "why": "Competes in three layers at once. Its memory pricing and foundry progress affect Micron, SK Hynix and TSMC.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "skhynix", "name": "SK Hynix", "ticker": "000660.KS", "exchange": "Korea Exchange", "hq": "Icheon, South Korea",
+    "layer": "chips", "subsegment": "memory", "also_in": [],
+    "model": "IDM", "filing": "None (not an SEC filer)", "fye": "Dec 31",
+    "what": "DRAM and NAND; an early leader in HBM for AI accelerators.",
+    "why": "A key HBM supplier to NVIDIA. Its HBM share is a core AI supply-chain question.",
+    "deals": [{ "year": 2021, "deal": "Acquired Intel's NAND business (now Solidigm), first closing", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "txn", "name": "Texas Instruments", "ticker": "TXN", "exchange": "Nasdaq", "hq": "Dallas, TX, US",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "IDM", "filing": "10-K", "fye": "Dec 31",
+    "what": "Analog and embedded-processing chips sold to a very broad customer base, made largely in its own 300mm fabs.",
+    "why": "The benchmark analog company. Its heavy fab investment is a long-term bet on owning low-cost capacity.",
+    "deals": [
+      { "year": 2011, "deal": "Acquired National Semiconductor", "status": "closed" },
+      { "year": 2026, "deal": "Agreed to acquire Silicon Labs, all cash, ~$7.5B enterprise value", "status": "pending" }
+    ],
+    "watch": [
+      { "date": "2026-02", "text": "Silicon Labs deal announced at $231/share in cash; expected to close in the first half of 2027.", "source": "https://investor.ti.com/node/37826" }
+    ]
+  },
+  {
+    "id": "adi", "name": "Analog Devices", "ticker": "ADI", "exchange": "Nasdaq", "hq": "Wilmington, MA, US",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "IDM", "filing": "10-K", "fye": "Saturday closest to Oct 31",
+    "what": "High-performance analog, mixed-signal and power chips for industrial, auto, communications and consumer markets.",
+    "why": "Higher-margin, more industrial-weighted counterpart to TI. Built largely through acquisitions.",
+    "deals": [
+      { "year": 2017, "deal": "Acquired Linear Technology", "status": "closed" },
+      { "year": 2021, "deal": "Acquired Maxim Integrated", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "infineon", "name": "Infineon Technologies", "ticker": "IFX.DE", "exchange": "Frankfurt (Xetra)", "hq": "Neubiberg, Germany",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "IDM", "filing": "None (not an SEC filer)", "fye": "Sep 30",
+    "what": "Power semiconductors, automotive microcontrollers and security chips.",
+    "why": "A leader in automotive and power chips, and a key comparable for every analog and power company.",
+    "deals": [
+      { "year": 2015, "deal": "Acquired International Rectifier", "status": "closed" },
+      { "year": 2020, "deal": "Acquired Cypress Semiconductor", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "stm", "name": "STMicroelectronics", "ticker": "STM", "exchange": "NYSE", "hq": "Geneva, Switzerland",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "IDM", "filing": "20-F", "fye": "Dec 31",
+    "what": "Analog, power (including silicon carbide), MEMS sensors and microcontrollers; heavily exposed to automotive and industrial.",
+    "why": "European IDM with large auto exposure. Files a 20-F under US GAAP, so it is easy to compare with US peers.",
+    "deals": [{ "year": 2026, "deal": "Acquired NXP's MEMS sensors business", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "nxpi", "name": "NXP Semiconductors", "ticker": "NXPI", "exchange": "Nasdaq", "hq": "Eindhoven, Netherlands",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "IDM", "filing": "10-K", "fye": "Dec 31",
+    "what": "Automotive processors and networking, industrial and IoT microcontrollers, secure connectivity (NFC). Uses its own fabs and foundries.",
+    "why": "The most auto-weighted large-cap chip company. Dutch, but files a 10-K.",
+    "deals": [
+      { "year": 2015, "deal": "Acquired Freescale", "status": "closed" },
+      { "year": 2018, "deal": "Qualcomm's acquisition of NXP (NXP as target)", "status": "terminated" },
+      { "year": 2026, "deal": "Sold MEMS sensors business to STMicroelectronics", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "on", "name": "onsemi", "ticker": "ON", "exchange": "Nasdaq", "hq": "Scottsdale, AZ, US",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "IDM", "filing": "10-K", "fye": "Dec 31",
+    "what": "Power semiconductors (including silicon carbide) and image sensors, focused on automotive and industrial.",
+    "why": "A focused bet on EV and industrial power. Silicon carbide demand and pricing show up directly in its results.",
+    "deals": [{ "year": 2016, "deal": "Acquired Fairchild Semiconductor", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "mchp", "name": "Microchip Technology", "ticker": "MCHP", "exchange": "Nasdaq", "hq": "Chandler, AZ, US",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "IDM", "filing": "10-K", "fye": "Mar 31",
+    "what": "Microcontrollers, analog and FPGAs sold to a very broad base of industrial, auto and aerospace customers.",
+    "why": "The clearest case study of a distributor-driven inventory cycle hitting reported revenue.",
+    "deals": [
+      { "year": 2016, "deal": "Acquired Atmel", "status": "closed" },
+      { "year": 2018, "deal": "Acquired Microsemi", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "mpwr", "name": "Monolithic Power Systems", "ticker": "MPWR", "exchange": "Nasdaq", "hq": "Kirkland, WA, US",
+    "layer": "chips", "subsegment": "analog", "also_in": [],
+    "model": "Fabless", "filing": "10-K", "fye": "Dec 31",
+    "what": "Power-management chips and modules, including power delivery for AI accelerators, using its own process technology run at partner fabs.",
+    "why": "A fast-growing analog company with AI data-center exposure. A contrast to the IDM model of TI and ADI.",
+    "deals": [],
+    "watch": []
+  },
+
+  {
+    "id": "asml", "name": "ASML", "ticker": "ASML", "exchange": "Nasdaq / Euronext Amsterdam", "hq": "Veldhoven, Netherlands",
+    "layer": "equipment", "subsegment": "litho", "also_in": [],
+    "model": "Equipment", "filing": "20-F", "fye": "Dec 31",
+    "what": "Lithography systems. The sole supplier of EUV scanners, plus DUV scanners and metrology.",
+    "why": "A true monopoly at the most critical manufacturing step. Its orders signal leading-edge capacity plans years ahead.",
+    "deals": [
+      { "year": 2013, "deal": "Acquired Cymer (light sources)", "status": "closed" },
+      { "year": 2016, "deal": "Acquired Hermes Microvision (e-beam inspection)", "status": "closed" }
+    ],
+    "watch": []
+  },
+  {
+    "id": "amat", "name": "Applied Materials", "ticker": "AMAT", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
+    "layer": "equipment", "subsegment": "depetch", "also_in": [],
+    "model": "Equipment", "filing": "10-K", "fye": "Last Sunday of October",
+    "what": "The broadest equipment portfolio: deposition, etch, ion implant, inspection, plus a large services business.",
+    "why": "Largest US equipment company. Its segment and China disclosures are a good read on overall fab spending.",
+    "deals": [{ "year": 2015, "deal": "Merger with Tokyo Electron", "status": "terminated" }],
+    "watch": []
+  },
+  {
+    "id": "lrcx", "name": "Lam Research", "ticker": "LRCX", "exchange": "Nasdaq", "hq": "Fremont, CA, US",
+    "layer": "equipment", "subsegment": "depetch", "also_in": [],
+    "model": "Equipment", "filing": "10-K", "fye": "Last Sunday of June",
+    "what": "Etch and deposition equipment, especially strong in memory, plus a large customer-support business.",
+    "why": "The most memory-sensitive of the big equipment makers. Read it alongside Micron's capex plans.",
+    "deals": [{ "year": 2016, "deal": "Acquisition of KLA", "status": "terminated" }],
+    "watch": []
+  },
+  {
+    "id": "tel", "name": "Tokyo Electron", "ticker": "8035.T", "exchange": "Tokyo Stock Exchange", "hq": "Tokyo, Japan",
+    "layer": "equipment", "subsegment": "depetch", "also_in": [],
+    "model": "Equipment", "filing": "None (not an SEC filer)", "fye": "Mar 31",
+    "what": "Coater/developers (sold alongside lithography), etch, deposition and cleaning equipment.",
+    "why": "Japan's largest equipment maker; competes directly with AMAT and Lam.",
+    "deals": [{ "year": 2015, "deal": "Merger with Applied Materials", "status": "terminated" }],
+    "watch": []
+  },
+  {
+    "id": "klac", "name": "KLA", "ticker": "KLAC", "exchange": "Nasdaq", "hq": "Milpitas, CA, US",
+    "layer": "equipment", "subsegment": "process-control", "also_in": [],
+    "model": "Equipment", "filing": "10-K", "fye": "Jun 30",
+    "what": "Inspection and metrology systems that find defects and measure wafers.",
+    "why": "Dominant in process control, with the highest margins among large equipment makers.",
+    "deals": [{ "year": 2019, "deal": "Acquired Orbotech", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "ter", "name": "Teradyne", "ticker": "TER", "exchange": "Nasdaq", "hq": "North Reading, MA, US",
+    "layer": "equipment", "subsegment": "test", "also_in": [],
+    "model": "Equipment", "filing": "10-K", "fye": "Dec 31",
+    "what": "Semiconductor test systems, plus a robotics segment.",
+    "why": "One of two major chip-test suppliers. AI and HBM complexity drive test demand.",
+    "deals": [{ "year": 2015, "deal": "Acquired Universal Robots", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "advantest", "name": "Advantest", "ticker": "6857.T", "exchange": "Tokyo Stock Exchange", "hq": "Tokyo, Japan",
+    "layer": "equipment", "subsegment": "test", "also_in": [],
+    "model": "Equipment", "filing": "None (not an SEC filer)", "fye": "Mar 31",
+    "what": "Semiconductor test systems, especially for SoCs and memory.",
+    "why": "Teradyne's main rival and a major tester of AI accelerators.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "entg", "name": "Entegris", "ticker": "ENTG", "exchange": "Nasdaq", "hq": "Billerica, MA, US",
+    "layer": "equipment", "subsegment": "materials", "also_in": [],
+    "model": "Materials", "filing": "10-K", "fye": "Dec 31",
+    "what": "Specialty chemicals, filtration and purity products, and wafer-handling consumables.",
+    "why": "A materials business tied to wafer volumes rather than tool purchases; useful contrast with equipment makers.",
+    "deals": [{ "year": 2022, "deal": "Acquired CMC Materials", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "shinetsu", "name": "Shin-Etsu Chemical", "ticker": "4063.T", "exchange": "Tokyo Stock Exchange", "hq": "Tokyo, Japan",
+    "layer": "equipment", "subsegment": "materials", "also_in": [],
+    "model": "Materials", "filing": "None (not an SEC filer)", "fye": "Mar 31",
+    "what": "The world's largest silicon-wafer maker, also a major PVC and photoresist supplier.",
+    "why": "Silicon wafers are the raw material for every chip; Shin-Etsu and SUMCO lead supply.",
+    "deals": [],
+    "watch": []
+  },
+
+  {
+    "id": "tsm", "name": "TSMC", "ticker": "TSM", "exchange": "NYSE (ADR) / Taiwan Stock Exchange (2330)", "hq": "Hsinchu, Taiwan",
+    "layer": "foundry", "subsegment": "leading-edge", "also_in": ["packaging/advanced"],
+    "model": "Foundry", "filing": "20-F", "fye": "Dec 31",
+    "what": "The largest contract chipmaker and the leader in leading-edge logic and advanced packaging (CoWoS).",
+    "why": "The chokepoint of the whole industry: most advanced chips from NVIDIA, Apple, AMD, Broadcom and Qualcomm are made here.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "gfs", "name": "GlobalFoundries", "ticker": "GFS", "exchange": "Nasdaq", "hq": "Malta, NY, US",
+    "layer": "foundry", "subsegment": "mature", "also_in": [],
+    "model": "Foundry", "filing": "20-F", "fye": "Dec 31",
+    "what": "Specialty and mature-node foundry (RF, auto, power, silicon photonics). Majority owned by Mubadala.",
+    "why": "The largest US-headquartered pure-play foundry. Shows the economics of not competing at the leading edge.",
+    "deals": [{ "year": 2025, "deal": "Acquired MIPS (RISC-V CPU IP)", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "umc", "name": "United Microelectronics (UMC)", "ticker": "UMC", "exchange": "NYSE (ADR) / Taiwan Stock Exchange (2303)", "hq": "Hsinchu, Taiwan",
+    "layer": "foundry", "subsegment": "mature", "also_in": [],
+    "model": "Foundry", "filing": "20-F", "fye": "Dec 31",
+    "what": "Mature-node foundry serving communications, consumer, auto and industrial chips.",
+    "why": "A clean read on mature-node pricing and utilization; publishes monthly revenue.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "smic", "name": "SMIC", "ticker": "0981.HK", "exchange": "Hong Kong / Shanghai STAR", "hq": "Shanghai, China",
+    "layer": "foundry", "subsegment": "mature", "also_in": ["foundry/leading-edge"],
+    "model": "Foundry", "filing": "None (not an SEC filer)", "fye": "Dec 31",
+    "what": "China's largest foundry; mostly mature nodes, plus advanced-node work despite export restrictions. On the US Entity List.",
+    "why": "The center of China's push for domestic chip capacity, and of mature-node pricing pressure.",
+    "deals": [],
+    "watch": []
+  },
+
+  {
+    "id": "asx", "name": "ASE Technology", "ticker": "ASX", "exchange": "NYSE (ADR) / Taiwan Stock Exchange (3711)", "hq": "Kaohsiung, Taiwan",
+    "layer": "packaging", "subsegment": "osat", "also_in": ["packaging/advanced"],
+    "model": "OSAT", "filing": "20-F", "fye": "Dec 31",
+    "what": "The largest OSAT: packaging, test and electronics manufacturing services.",
+    "why": "The scale leader in outsourced packaging, pushing into advanced packaging for AI.",
+    "deals": [{ "year": 2018, "deal": "Combined with SPIL to form ASE Technology Holding", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "amkr", "name": "Amkor Technology", "ticker": "AMKR", "exchange": "Nasdaq", "hq": "Tempe, AZ, US",
+    "layer": "packaging", "subsegment": "osat", "also_in": ["packaging/advanced"],
+    "model": "OSAT", "filing": "10-K", "fye": "Dec 31",
+    "what": "Outsourced packaging and test, with large operations in Korea and Asia and a planned US facility in Arizona.",
+    "why": "The main US-listed OSAT, and the easiest way to read OSAT economics in a 10-K.",
+    "deals": [],
+    "watch": []
+  },
+
+  {
+    "id": "msft", "name": "Microsoft", "ticker": "MSFT", "exchange": "Nasdaq", "hq": "Redmond, WA, US",
+    "layer": "end-markets", "subsegment": "data-center", "also_in": [],
+    "model": "Customer", "filing": "10-K", "fye": "Jun 30",
+    "what": "Azure cloud; one of the largest buyers of AI accelerators. Designs its own Maia accelerator and Cobalt CPU.",
+    "why": "Its capex guidance is a direct input to AI chip demand.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "amzn", "name": "Amazon", "ticker": "AMZN", "exchange": "Nasdaq", "hq": "Seattle, WA, US",
+    "layer": "end-markets", "subsegment": "data-center", "also_in": [],
+    "model": "Customer", "filing": "10-K", "fye": "Dec 31",
+    "what": "AWS cloud; designs its own chips (Trainium, Inferentia, Graviton) through Annapurna Labs.",
+    "why": "The largest cloud provider and the most advanced in-house chip program among hyperscalers.",
+    "deals": [{ "year": 2015, "deal": "Acquired Annapurna Labs (chip design)", "status": "closed" }],
+    "watch": []
+  },
+  {
+    "id": "googl", "name": "Alphabet", "ticker": "GOOGL", "exchange": "Nasdaq", "hq": "Mountain View, CA, US",
+    "layer": "end-markets", "subsegment": "data-center", "also_in": [],
+    "model": "Customer", "filing": "10-K", "fye": "Dec 31",
+    "what": "Google Cloud and Google's AI services; designs its own TPU accelerators.",
+    "why": "TPUs are the most established alternative to merchant GPUs, and a major source of custom-silicon revenue for its design partners.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "meta", "name": "Meta Platforms", "ticker": "META", "exchange": "Nasdaq", "hq": "Menlo Park, CA, US",
+    "layer": "end-markets", "subsegment": "data-center", "also_in": [],
+    "model": "Customer", "filing": "10-K", "fye": "Dec 31",
+    "what": "Spends heavily on AI infrastructure for its own products; designs MTIA accelerators.",
+    "why": "A top AI-capex spender without a cloud business to resell capacity, so its capex is pure internal demand.",
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "aapl", "name": "Apple", "ticker": "AAPL", "exchange": "Nasdaq", "hq": "Cupertino, CA, US",
+    "layer": "end-markets", "subsegment": "devices", "also_in": [],
+    "model": "Customer", "filing": "10-K", "fye": "Last Saturday of September",
+    "what": "Designs its own A-series and M-series processors and, since 2025, its own modem, all manufactured by TSMC.",
+    "why": "One of TSMC's largest customers and the model for vertically integrated chip design.",
+    "deals": [],
+    "watch": []
+  }
+]

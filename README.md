@@ -1,3 +1,20 @@
 # semis-market-map
 
 A personal research tool that maps the semiconductor value chain (its layers, the major players in each, and how they connect) and keeps a log of the filings I've read along with my takeaways from each. The reference design is [`KwonKamerra/experience-economy-v3`](https://github.com/KwonKamerra/experience-economy-v3), which is used read-only for layout and conventions.
+
+## Run it
+
+```
+python3 scripts/build.py   # validates data + notes, writes data/bundle.js
+open index.html            # macOS; works straight from disk, no server needed
+```
+
+Re-run the build after pulling or after editing anything in `data/` or `notes/`.
+
+## Layout
+
+- `data/layers.json`: the six layers, their sub-segments, dynamics, and a `view` field for my own take (blank until I write it).
+- `data/companies.json`: one entry per company. Facts only; every `watch` item carries a source URL.
+- `notes/`: one markdown file per document read. Start from `notes/_template.md`.
+- `scripts/build.py`: validates everything and bundles it for the site. A failed check means nothing is written.
+- `index.html`, `assets/`: the static site (Map, Companies, Reading log). Markdown libraries are vendored in `assets/vendor/`.
