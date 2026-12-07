@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / build output
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Local tooling / OS
+.claude/
+.DS_Store
