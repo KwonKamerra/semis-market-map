@@ -6,6 +6,8 @@ The shared plan for what the map covers and why. Every chat works from this file
 
 Give a TMT banker's mental model of semiconductors: who matters in each layer, who competes with whom, who could buy whom, how each business makes money, and what moves value. Coverage serves that goal, not completeness.
 
+**Current priority (user, 2026-12-07):** every company sits in the correct section, and its description is accurate. Don't add or maintain financial data (funding, valuations, revenue, margins) unless the user asks. Rule: a company shown in a section never also appears in that section's "others" list.
+
 ## Coverage criteria
 
 A company gets a full entry if it passes at least one test **and** adds something the map doesn't already show.
@@ -28,11 +30,11 @@ A private company gets an entry only if both of these hold:
 - **Size.** Its last primary valuation or secondary-implied value is at least $3B.
 - **Event or comparison.** It has a credible IPO or sale within about 24 months (a confidential filing, banks hired, a stated IPO year, sponsor control or reported approaches), or it is a top challenger that public companies are valued against.
 
-Limit: about 10 private entries. Each needs its last round (date, amount, post-money, lead), the latest secondary-implied value from Caplight with an as-of date, controlling or strategic holders, and its likely exit path. Every number is dated and sourced, and refreshed quarterly or when something happens. When a company lists, it becomes a public entry. When it's acquired, its entry is replaced by a deal on the acquirer.
+Limit: about 10 private entries. Each carries only what the build requires (a sourced last round) plus its likely exit path. Valuation figures are used to decide inclusion, not tracked; the Caplight secondary values entered on 2026-12-07 won't be refreshed. When a company lists, it becomes a public entry. When it's acquired, its entry is replaced by a deal on the acquirer.
 
 Excluded: companies already absorbed (Groq, licensed to NVIDIA; Celestial AI, bought by Marvell), state-directed projects (Rapidus) and China-domiciled privates (CXMT, YMTC).
 
-Private entries wait on the `company-fields-v2` spec (phase 3).
+Phase 3 of the spec shipped, and the seven planned private entries were added on 2026-12-07.
 
 ## Structure decisions
 

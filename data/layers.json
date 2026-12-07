@@ -21,7 +21,7 @@
         "id": "ip",
         "name": "Semiconductor IP",
         "desc": "Licensed designs that chipmakers integrate instead of building themselves: CPU cores, memory interfaces, high-speed I/O. Revenue usually comes from an upfront license plus a per-chip royalty, so it grows with both design activity and shipped units.",
-        "others": ["Cadence and Synopsys IP units"]
+        "others": []
       }
     ],
     "dynamics": [
@@ -161,7 +161,7 @@
         "id": "leading-edge",
         "name": "Leading-edge logic",
         "desc": "The most advanced nodes, used for AI accelerators, smartphone processors and CPUs. TSMC leads; Samsung Foundry and Intel Foundry are trying to compete.",
-        "others": ["Samsung Foundry", "Intel Foundry"]
+        "others": []
       },
       {
         "id": "mature",
@@ -199,7 +199,7 @@
         "id": "advanced",
         "name": "Advanced packaging",
         "desc": "2.5D and 3D integration (such as TSMC's CoWoS) that connects processors and memory with very high bandwidth. Foundries and OSATs both compete here.",
-        "others": ["TSMC (CoWoS)", "Intel (Foveros, EMIB)"]
+        "others": []
       }
     ],
     "dynamics": [
@@ -231,7 +231,7 @@
         "id": "devices",
         "name": "Smartphones & PCs",
         "desc": "Large, mature unit markets. Growth comes from upgrade cycles and more silicon per device.",
-        "others": ["Samsung (devices)", "Lenovo", "Xiaomi"]
+        "others": ["Lenovo", "Xiaomi"]
       },
       {
         "id": "auto-industrial",

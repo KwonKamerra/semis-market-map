@@ -123,7 +123,7 @@
     "layer": "chips", "subsegment": "compute", "also_in": [],
     "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
     "what": "AI inference chips (Reconfigurable Dataflow Units) sold as full systems and as a cloud service.",
-    "why": "One of the best-funded inference challengers to NVIDIA, with Intel as an investor and partner. Its valuation rose about 7x within a year of acquisition talks with Intel at roughly $1.6B.",
+    "why": "One of the main inference challengers to NVIDIA, selling complete systems rather than chips alone. Intel is an investor and partner, and held acquisition talks with it in late 2025.",
     "private": {
       "last_round": { "name": "Series F (first close)", "date": "2026-07", "amount_usd_bn": 1.0, "post_money_usd_bn": 11.0, "lead": "General Atlantic", "source": "https://www.hpcwire.com/off-the-wire/sambanova-completes-1st-close-of-1b-financing-at-11b-valuation/" },
       "secondary": { "implied_value_usd_bn": 8.36, "as_of": "2026-12-07", "source": "Caplight" },
@@ -143,7 +143,7 @@
     "layer": "chips", "subsegment": "compute", "also_in": [],
     "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
     "what": "Transformer-specific inference ASICs (Sohu), sold as complete liquid-cooled rack systems.",
-    "why": "The highest-valued private AI chip startup. Its valuation went from $5B (Dec 2025) to $21B (Aug 2026) as it shipped first racks to Jane Street.",
+    "why": "Its bet is that a chip hard-wired for transformer models beats general-purpose GPUs on inference cost. Jane Street is its first named customer.",
     "private": {
       "last_round": { "name": "Growth round (unnamed)", "date": "2026-08", "amount_usd_bn": 0.7, "post_money_usd_bn": 21.0, "lead": "Jane Street", "source": "https://www.hpcwire.com/aiwire/2026/08/18/etched-raises-700m-at-21b-valuation-and-completes-1st-customer-delivery-to-jane-street" },
       "secondary": { "implied_value_usd_bn": 25.6, "as_of": "2026-12-07", "source": "Caplight" },
@@ -232,7 +232,7 @@
     "layer": "chips", "subsegment": "connectivity", "also_in": [],
     "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
     "what": "Silicon photonics interconnect (Passage) that links AI chips with light, plus photonic computing products.",
-    "why": "The other large independent photonics interconnect company alongside Ayar Labs. Its CEO called the 2024 Series D its likely last private round.",
+    "why": "The other large independent silicon-photonics interconnect company, alongside Ayar Labs.",
     "private": {
       "last_round": { "name": "Series D", "date": "2024-10", "amount_usd_bn": 0.4, "post_money_usd_bn": 4.4, "lead": "T. Rowe Price", "source": "https://www.datacenterdynamics.com/en/news/photonic-computing-company-lightmatter-achieves-44bn-valuation-from-400m-series-d-funding-round/" },
       "secondary": { "implied_value_usd_bn": 4.11, "as_of": "2026-12-07", "source": "Caplight" },
@@ -247,15 +247,20 @@
   },
   {
     "id": "qcom", "name": "Qualcomm", "ticker": "QCOM", "exchange": "Nasdaq", "hq": "San Diego, CA, US",
-    "layer": "chips", "subsegment": "mobile", "also_in": [],
+    "layer": "chips", "subsegment": "mobile", "also_in": ["chips/custom"],
     "model": "Fabless", "filing": "10-K", "fye": "Last Sunday of September",
-    "what": "Smartphone processors and modems (QCT) plus wireless patent licensing (QTL); expanding into PCs, autos and data center.",
+    "what": "Smartphone processors and modems (QCT) plus wireless patent licensing (QTL); expanding into PCs, autos and data center, including custom AI chips for Amazon.",
+    "sources": [
+      { "label": "Qualcomm: multi-generation custom-silicon collaboration with Amazon (2026-09-08)", "url": "https://www.qualcomm.com/news/releases/2026/09/qualcomm-announces-multi-generational-product-collaboration-with" }
+    ],
     "why": "Shows how a chip business and a licensing business coexist, and how customer concentration (Apple) plays out.",
     "deals": [
       { "year": 2018, "deal": "Acquisition of NXP", "status": "terminated" },
       { "year": 2021, "deal": "Acquired Nuvia (CPU design)", "status": "closed" }
     ],
-    "watch": []
+    "watch": [
+      { "date": "2026-09", "text": "Agreed a multi-generation deal to build custom AI inference chips and optical connectivity for Amazon; Amazon received a warrant for up to 25 million Qualcomm shares that vests with its purchases.", "source": "https://www.qualcomm.com/news/releases/2026/09/qualcomm-announces-multi-generational-product-collaboration-with" }
+    ]
   },
   {
     "id": "mediatek", "name": "MediaTek", "ticker": "2454.TW", "exchange": "Taiwan Stock Exchange", "hq": "Hsinchu, Taiwan",
@@ -279,7 +284,11 @@
     "id": "samsung", "name": "Samsung Electronics", "ticker": "005930.KS", "exchange": "Korea Exchange", "hq": "Suwon, South Korea",
     "layer": "chips", "subsegment": "memory", "also_in": ["foundry/leading-edge", "end-markets/devices"],
     "model": "IDM", "filing": "None (not an SEC filer)", "fye": "Dec 31",
-    "what": "Largest memory maker, a leading-edge foundry, and a major phone and consumer-electronics brand, all in one company.",
+    "what": "One of the two largest memory makers (it and SK Hynix have traded the memory-revenue lead since 2025), a leading-edge foundry, and a major phone and consumer-electronics brand, all in one company.",
+    "sources": [
+      { "label": "Counterpoint: Samsung regained the memory-revenue lead in Q4 2025", "url": "https://counterpointresearch.com/cn/insights/sk-hynix-overtakes-samsung-in-annual-profit-for-the-first-time-as-ai-reshapes-rivalry" },
+      { "label": "Tom's Hardware: SK Hynix first passed Samsung in memory revenue", "url": "https://www.tomshardware.com/tech-industry/sk-hynix-dethrones-samsung-to-become-worlds-top-selling-memory-maker-for-the-first-time-success-mostly-attributed-to-its-hbm3-dominance-for-nvidias-ai-gpus" }
+    ],
     "why": "Competes in three layers at once. Its memory pricing and foundry progress affect Micron, SK Hynix and TSMC.",
     "deals": [],
     "watch": []
@@ -288,8 +297,11 @@
     "id": "skhynix", "name": "SK Hynix", "ticker": "SKHY", "exchange": "Nasdaq (ADR) / Korea Exchange (000660)", "hq": "Icheon, South Korea",
     "layer": "chips", "subsegment": "memory", "also_in": [],
     "model": "IDM", "filing": "20-F", "fye": "Dec 31",
-    "what": "DRAM and NAND; an early leader in HBM for AI accelerators.",
-    "why": "A key HBM supplier to NVIDIA. Its HBM share is a core AI supply-chain question.",
+    "what": "DRAM and NAND; the largest supplier of HBM for AI accelerators.",
+    "why": "NVIDIA's main HBM supplier. Its HBM share is a core AI supply-chain question.",
+    "sources": [
+      { "label": "Motley Fool: Q1 2026 DRAM and HBM share by company", "url": "https://www.fool.com/research/memory-chip-manufacturers-by-revenue/" }
+    ],
     "deals": [{ "year": 2021, "deal": "Acquired Intel's NAND business (now Solidigm), first closing", "status": "closed" }],
     "watch": [
       { "date": "2026-07", "text": "Listed ADRs on Nasdaq on July 10, 2026 under SKHY; 10 ADRs equal one Korean common share. Priced at $149, raising about $26.5 billion (Reuters).", "source": "https://www.nst.com.my/amp/business/corporate/2026/07/1484990/sk-hynix-raises-us265-billion-us-offering-after-pricing-adrs" }
@@ -400,7 +412,7 @@
   },
   {
     "id": "amat", "name": "Applied Materials", "ticker": "AMAT", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
-    "layer": "equipment", "subsegment": "depetch", "also_in": [],
+    "layer": "equipment", "subsegment": "depetch", "also_in": ["equipment/process-control"],
     "model": "Equipment", "filing": "10-K", "fye": "Last Sunday of October",
     "what": "The broadest equipment portfolio: deposition, etch, ion implant, inspection, plus a large services business.",
     "why": "Largest US equipment company. Its segment and China disclosures are a good read on overall fab spending.",
@@ -418,7 +430,7 @@
   },
   {
     "id": "tel", "name": "Tokyo Electron", "ticker": "8035.T", "exchange": "Tokyo Stock Exchange", "hq": "Tokyo, Japan",
-    "layer": "equipment", "subsegment": "depetch", "also_in": [],
+    "layer": "equipment", "subsegment": "depetch", "also_in": ["equipment/litho"],
     "model": "Equipment", "filing": "None (not an SEC filer)", "fye": "Mar 31",
     "what": "Coater/developers (sold alongside lithography), etch, deposition and cleaning equipment.",
     "why": "Japan's largest equipment maker; competes directly with AMAT and Lam.",

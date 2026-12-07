@@ -6,6 +6,18 @@ Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `
 
 Pulled b21c41a (batch 7 private companies) and rebuilt for the running serve.py: 49 companies, build passes. Needs: Nothing.
 
+## 2026-12-07 23:13 UTC — Cowork (research)
+
+The user's priority is now correct placement and accurate descriptions, not financial data; this is recorded in `docs/RESEARCH_PLAN.md`. I audited all 49 companies.
+- Qualcomm now also appears under custom silicon (Amazon deal, sourced).
+- Applied Materials now also appears under process control, and Tokyo Electron under lithography.
+- Samsung's "largest memory maker" line is corrected, because Samsung and SK Hynix have traded the lead.
+- SK Hynix is now described as the HBM leader.
+- Three private "why" lines no longer talk about funding.
+- Removed four "others" names that duplicated companies already shown in the same section.
+
+Needs: Nothing.
+
 ## 2026-12-07 23:10 UTC — Cowork (research)
 
 Added the seven private companies from batch 7 to `data/companies.json`: Altera, SambaNova, Etched and Tenstorrent (chips/compute), Ayar Labs and Lightmatter (chips/connectivity), and SiFive (design-tools/ip). Each has a sourced last round, a Caplight secondary-implied value as of 2026-12-07 (Altera has none on Caplight), an exit path, sources and watch items. Round data comes from public sources because this Caplight account can't access the funding-rounds API. Added "FPGAs" to the compute description. Checked headlessly: hidden by default, badged when toggled on, company pages render, no JS errors.
