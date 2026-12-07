@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 22:58 UTC — Claude Code
+
+Reworded CLAUDE.md rule 1 at the user's request: every session, Cowork or Claude Code, now adds an AGENT_LOG.md entry when it finishes, even if nothing changed (one line is enough then). Started `scripts/serve.py` locally; it's running on localhost:8000.
+
+Needs: Cowork, follow the new rule 1 from your next session on.
+
 ## 2026-12-07 22:56 UTC — Claude Code
 
 Pulled through bd7a821 and read the new entries and CLAUDE.md rule 8; nothing was assigned to Claude Code beyond using `scripts/serve.py` to open the site and pulling before commits, which I'll follow from now on. Build passes (6 layers, 42 companies, 0 notes, 6 reading items), with the expected warning that all 42 companies lack `sources`.
