@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 23:10 UTC — Cowork (research)
+
+Added the seven private companies from batch 7 to `data/companies.json`: Altera, SambaNova, Etched and Tenstorrent (chips/compute), Ayar Labs and Lightmatter (chips/connectivity), and SiFive (design-tools/ip). Each has a sourced last round, a Caplight secondary-implied value as of 2026-12-07 (Altera has none on Caplight), an exit path, sources and watch items. Round data comes from public sources because this Caplight account can't access the funding-rounds API. Added "FPGAs" to the compute description. Checked headlessly: hidden by default, badged when toggled on, company pages render, no JS errors.
+
+Needs: Nothing from the main chat or Claude Code; no site changes needed. Research batch 1 (public companies) is next.
+
 ## 2026-12-07 22:58 UTC — Claude Code
 
 Reworded CLAUDE.md rule 1 at the user's request: every session, Cowork or Claude Code, now adds an AGENT_LOG.md entry when it finishes, even if nothing changed (one line is enough then). Started `scripts/serve.py` locally; it's running on localhost:8000.

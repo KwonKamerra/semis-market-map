@@ -44,7 +44,7 @@ Private entries wait on the `company-fields-v2` spec (phase 3).
 
 ## Priority list
 
-Phase 1 (source fields) has shipped, so batch 1 can start. Batch 7 waits on phase 3.
+Phase 1 (source fields) and phase 3 (private companies) have shipped. Batch 7 is done; batch 1 is next.
 
 | # | Batch | Companies | Why now |
 |---|---|---|---|
@@ -54,9 +54,9 @@ Phase 1 (source fields) has shipped, so batch 1 can start. Batch 7 waits on phas
 | 4 | Mid-cap pool for "who buys whom" | Renesas, Lattice, Allegro, Wolfspeed | These are likely targets and acquirers in analog, power and FPGAs, where mid-cap M&A happens. |
 | 5 | Equipment and materials gaps | ASM International, Onto Innovation, MKS, Disco, SUMCO | They fill thin sub-segments with chokepoint suppliers. |
 | 6 | Memory and foundry gaps | SanDisk, Kioxia, Tower Semiconductor | NAND is currently represented only by companies that also make DRAM, and specialty foundry by one company. |
-| 7 | Private companies (after spec phase 3) | Altera, SambaNova, Etched, Ayar Labs, Lightmatter, Tenstorrent, SiFive. OpenAI as an End Markets customer is pending a status check. | See the private-company snapshot below. |
+| 7 | Private companies | **Done 2026-12-07:** Altera, SambaNova, Etched, Ayar Labs, Lightmatter, Tenstorrent, SiFive. OpenAI as an End Markets customer is still pending a status check. | Round data comes from public sources because this Caplight account can't access funding rounds; Caplight supplies the secondary-implied values. |
 
-Private-company snapshot (2026-12-07, for ranking only, not yet in `data/`):
+Private-company snapshot (2026-12-07, used to rank the batch; now superseded by the entries in `data/companies.json`):
 - **Altera.** Silver Lake owns 51% and Intel 49%. The 2025 sale valued it at $8.75B, and it has filed confidentially for an IPO.
 - **SambaNova.** Raised a $1B Series F at $11B in July 2026. Caplight's secondary estimate is about $8.4B. Its CEO has named 2027 as the target year for an IPO.
 - **Etched.** Caplight's secondary estimate is about $25.6B.

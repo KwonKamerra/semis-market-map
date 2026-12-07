@@ -35,6 +35,26 @@
     "deals": [],
     "watch": []
   },
+  {
+    "id": "sifive", "name": "SiFive", "ticker": "", "exchange": "", "hq": "Santa Clara, CA, US",
+    "layer": "design-tools", "subsegment": "ip", "also_in": [],
+    "model": "EDA / IP", "filing": "Private", "fye": "Not disclosed",
+    "what": "RISC-V CPU and AI processor IP licensed to chipmakers and hyperscalers.",
+    "why": "The leading RISC-V IP licensor, and so the main alternative to Arm's licensing model. Intel tried to buy it for over $2B in 2021.",
+    "private": {
+      "last_round": { "name": "Series G", "date": "2026-04", "amount_usd_bn": 0.4, "post_money_usd_bn": 3.65, "lead": "Atreides Management", "source": "https://www.sifive.com/press/sifive-raises-400-million-to-accelerate-high-performance-risc-v-data-center-solutions" },
+      "secondary": { "implied_value_usd_bn": 4.0, "as_of": "2026-12-07", "source": "Caplight (fund-mark model)" },
+      "exit_path": "IPO; the CEO called the Series G the final private round, timing not given."
+    },
+    "sources": [
+      { "label": "SiFive: $400M Series G, $3.65B valuation", "url": "https://www.sifive.com/press/sifive-raises-400-million-to-accelerate-high-performance-risc-v-data-center-solutions" },
+      { "label": "TNW: final round before IPO; Intel's 2021 bid", "url": "https://thenextweb.com/news/sifive-400m-series-g-risc-v-ipo" }
+    ],
+    "deals": [
+      { "year": 2021, "deal": "Intel offered more than $2B to acquire SiFive; talks ended over valuation", "status": "terminated", "source": "https://thenextweb.com/news/sifive-400m-series-g-risc-v-ipo" }
+    ],
+    "watch": []
+  },
 
   {
     "id": "nvda", "name": "NVIDIA", "ticker": "NVDA", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
@@ -77,6 +97,86 @@
     "watch": []
   },
   {
+    "id": "altera", "name": "Altera", "ticker": "", "exchange": "", "hq": "San Jose, CA, US",
+    "layer": "chips", "subsegment": "compute", "also_in": [],
+    "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
+    "what": "FPGAs and programmable SoCs used in data centers, telecom networks, industrial and aerospace/defense systems.",
+    "why": "The main independent FPGA rival to AMD (Xilinx), and one of the largest semiconductor IPOs in the pipeline. Silver Lake controls it and Intel still owns 49%, so the listing is both a sponsor exit and an Intel monetization event.",
+    "private": {
+      "last_round": { "name": "Silver Lake bought 51% from Intel for $4.46B", "date": "2025-09", "amount_usd_bn": null, "post_money_usd_bn": 8.75, "lead": "Silver Lake", "source": "https://finimize.com/content/altera-lines-up-a-possible-2-billion-ipo" },
+      "exit_path": "IPO. Draft S-1 submitted confidentially on 2026-09-15; Reuters reported Barclays, Citi, JPMorgan and Morgan Stanley as underwriters and a raise of more than $2B."
+    },
+    "sources": [
+      { "label": "Altera: confidential draft S-1 announcement (2026-09-15)", "url": "https://www.hpcwire.com/off-the-wire/altera-announces-confidential-submission-of-draft-registration-statement/" },
+      { "label": "Reuters: Altera IPO preparation, underwriters", "url": "https://www.thestar.com.my/tech/tech-news/2026/09/11/exclusive-silver-lake-intel-backed-altera-prepares-ipo-that-could-raise-over-2-billion-as-early-as-2026-sources-say" },
+      { "label": "Reuters via Finimize: Silver Lake stake, $8.75B valuation", "url": "https://finimize.com/content/altera-lines-up-a-possible-2-billion-ipo" }
+    ],
+    "deals": [
+      { "year": 2025, "deal": "Silver Lake acquired 51% from Intel at an $8.75B valuation; Intel kept 49%", "status": "closed", "source": "https://finimize.com/content/altera-lines-up-a-possible-2-billion-ipo" }
+    ],
+    "watch": [
+      { "date": "2026-09", "text": "Confidentially submitted a draft S-1 for a US IPO; share count and price range not yet set.", "source": "https://www.hpcwire.com/off-the-wire/altera-announces-confidential-submission-of-draft-registration-statement/" }
+    ]
+  },
+  {
+    "id": "sambanova", "name": "SambaNova Systems", "ticker": "", "exchange": "", "hq": "Palo Alto, CA, US",
+    "layer": "chips", "subsegment": "compute", "also_in": [],
+    "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
+    "what": "AI inference chips (Reconfigurable Dataflow Units) sold as full systems and as a cloud service.",
+    "why": "One of the best-funded inference challengers to NVIDIA, with Intel as an investor and partner. Its valuation rose about 7x within a year of acquisition talks with Intel at roughly $1.6B.",
+    "private": {
+      "last_round": { "name": "Series F (first close)", "date": "2026-07", "amount_usd_bn": 1.0, "post_money_usd_bn": 11.0, "lead": "General Atlantic", "source": "https://www.hpcwire.com/off-the-wire/sambanova-completes-1st-close-of-1b-financing-at-11b-valuation/" },
+      "secondary": { "implied_value_usd_bn": 8.36, "as_of": "2026-12-07", "source": "Caplight" },
+      "exit_path": "IPO reportedly considered for 2027; the CEO has not ruled out a sale."
+    },
+    "sources": [
+      { "label": "SambaNova: Series F first close, $11B post-money", "url": "https://www.hpcwire.com/off-the-wire/sambanova-completes-1st-close-of-1b-financing-at-11b-valuation/" },
+      { "label": "TechCrunch: Series F, Intel talks, Series E", "url": "https://techcrunch.com/2026/07/08/sambanova-draws-1b-at-11b-valuation-in-series-f-first-close" }
+    ],
+    "deals": [],
+    "watch": [
+      { "date": "2025-12", "text": "Bloomberg reported acquisition talks with Intel valuing SambaNova at about $1.6B. No deal followed; Intel invested in the February 2026 Series E and the Series F instead.", "source": "https://techcrunch.com/2026/07/08/sambanova-draws-1b-at-11b-valuation-in-series-f-first-close" }
+    ]
+  },
+  {
+    "id": "etched", "name": "Etched", "ticker": "", "exchange": "", "hq": "San Jose, CA, US",
+    "layer": "chips", "subsegment": "compute", "also_in": [],
+    "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
+    "what": "Transformer-specific inference ASICs (Sohu), sold as complete liquid-cooled rack systems.",
+    "why": "The highest-valued private AI chip startup. Its valuation went from $5B (Dec 2025) to $21B (Aug 2026) as it shipped first racks to Jane Street.",
+    "private": {
+      "last_round": { "name": "Growth round (unnamed)", "date": "2026-08", "amount_usd_bn": 0.7, "post_money_usd_bn": 21.0, "lead": "Jane Street", "source": "https://www.hpcwire.com/aiwire/2026/08/18/etched-raises-700m-at-21b-valuation-and-completes-1st-customer-delivery-to-jane-street" },
+      "secondary": { "implied_value_usd_bn": 25.6, "as_of": "2026-12-07", "source": "Caplight" },
+      "exit_path": "No stated plan; still raising private rounds."
+    },
+    "sources": [
+      { "label": "Etched: $700M at $21B, Jane Street first customer", "url": "https://www.hpcwire.com/aiwire/2026/08/18/etched-raises-700m-at-21b-valuation-and-completes-1st-customer-delivery-to-jane-street" },
+      { "label": "DCD: $21B round, $10.3B Series C, $5B in Dec 2025", "url": "https://www.datacenterdynamics.com/en/news/inference-chip-startup-etched-raises-700m-doubles-valuation-to-21bn/" }
+    ],
+    "deals": [],
+    "watch": []
+  },
+  {
+    "id": "tenstorrent", "name": "Tenstorrent", "ticker": "", "exchange": "", "hq": "Toronto, Canada",
+    "layer": "chips", "subsegment": "compute", "also_in": ["design-tools/ip"],
+    "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
+    "what": "AI accelerators and Galaxy servers built on RISC-V, plus licensed RISC-V CPU and AI IP. Led by Jim Keller.",
+    "why": "An open-architecture alternative to NVIDIA systems and to Arm CPU licensing at once. Qualcomm reportedly explored buying it in mid-2026.",
+    "private": {
+      "last_round": { "name": "Series E", "date": "2026-10", "amount_usd_bn": 1.5, "post_money_usd_bn": 6.2, "lead": "Trace Capital and Innovation X", "source": "https://datacenterdynamics.com/en/news/ai-chip-startup-tenstorrent-raises-15bn-at-62bn-valuation" },
+      "secondary": { "implied_value_usd_bn": 5.03, "as_of": "2026-12-07", "source": "Caplight" },
+      "exit_path": "Strategic sale is the live path (Qualcomm interest reported June 2026); otherwise IPO."
+    },
+    "sources": [
+      { "label": "DCD: Series E $1.5B at $6.2B, Qualcomm interest", "url": "https://datacenterdynamics.com/en/news/ai-chip-startup-tenstorrent-raises-15bn-at-62bn-valuation" },
+      { "label": "Jon Peddie: Series E, RISC-V CPU IP", "url": "https://www.jonpeddie.com/news/tenstorrent-raises-1-5-billion/" }
+    ],
+    "deals": [],
+    "watch": [
+      { "date": "2026-06", "text": "Qualcomm was reported to be exploring an acquisition of Tenstorrent.", "source": "https://datacenterdynamics.com/en/news/ai-chip-startup-tenstorrent-raises-15bn-at-62bn-valuation" }
+    ]
+  },
+  {
     "id": "avgo", "name": "Broadcom", "ticker": "AVGO", "exchange": "Nasdaq", "hq": "Palo Alto, CA, US",
     "layer": "chips", "subsegment": "custom", "also_in": ["chips/connectivity"],
     "model": "Fabless", "filing": "10-K", "fye": "Sunday closest to Oct 31",
@@ -105,6 +205,45 @@
     "watch": [
       { "date": "2026-11", "text": "Merger agreement with Lumentum signed Nov 1, 2026: 4.5 MRVL shares per LITE share; Marvell holders ~67% of combined company; companies expect closing in about 12 to 18 months.", "source": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm" }
     ]
+  },
+  {
+    "id": "ayarlabs", "name": "Ayar Labs", "ticker": "", "exchange": "", "hq": "San Jose, CA, US",
+    "layer": "chips", "subsegment": "connectivity", "also_in": [],
+    "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
+    "what": "Co-packaged optics: optical I/O chiplets (TeraPHY) and light sources that replace copper links between AI chips.",
+    "why": "The leading independent co-packaged optics company. NVIDIA, AMD, Intel, MediaTek and Alchip are investors, which makes it a natural target as optics moves into the package.",
+    "private": {
+      "last_round": { "name": "Series E", "date": "2026-03", "amount_usd_bn": 0.5, "post_money_usd_bn": 3.75, "lead": "Neuberger Berman", "source": "https://www.insightpartners.com/ideas/ayar-labs-closes-500m-series-e-accelerates-volume-production-of-co-packaged-optics/" },
+      "secondary": { "implied_value_usd_bn": 6.44, "as_of": "2026-12-07", "source": "Caplight" },
+      "exit_path": "No stated plan; strategic acquirers among its investors."
+    },
+    "sources": [
+      { "label": "Ayar Labs: $500M Series E, $3.75B valuation", "url": "https://www.insightpartners.com/ideas/ayar-labs-closes-500m-series-e-accelerates-volume-production-of-co-packaged-optics/" },
+      { "label": "SiliconANGLE: $150M Series E extension (Sep 2026)", "url": "https://siliconangle.com/2026/09/10/ayar-labs-bags-150m-in-additional-series-e-funding-to-help-make-bigger-ai-chip-clusters/" },
+      { "label": "Optica OPN: Series E investors; Series D from AMD, Intel, NVIDIA", "url": "https://www.optica-opn.org/home/industry/2026/march/ayar_labs_raises_us%24500_million/" }
+    ],
+    "deals": [],
+    "watch": [
+      { "date": "2026-09", "text": "Extended the Series E by $150M from an unnamed investor, to $650M; the valuation for the extension wasn't disclosed.", "source": "https://siliconangle.com/2026/09/10/ayar-labs-bags-150m-in-additional-series-e-funding-to-help-make-bigger-ai-chip-clusters/" }
+    ]
+  },
+  {
+    "id": "lightmatter", "name": "Lightmatter", "ticker": "", "exchange": "", "hq": "Mountain View, CA, US",
+    "layer": "chips", "subsegment": "connectivity", "also_in": [],
+    "model": "Fabless", "filing": "Private", "fye": "Not disclosed",
+    "what": "Silicon photonics interconnect (Passage) that links AI chips with light, plus photonic computing products.",
+    "why": "The other large independent photonics interconnect company alongside Ayar Labs. Its CEO called the 2024 Series D its likely last private round.",
+    "private": {
+      "last_round": { "name": "Series D", "date": "2024-10", "amount_usd_bn": 0.4, "post_money_usd_bn": 4.4, "lead": "T. Rowe Price", "source": "https://www.datacenterdynamics.com/en/news/photonic-computing-company-lightmatter-achieves-44bn-valuation-from-400m-series-d-funding-round/" },
+      "secondary": { "implied_value_usd_bn": 4.11, "as_of": "2026-12-07", "source": "Caplight" },
+      "exit_path": "IPO (CEO called the Series D \"probably our last private funding round\"); no filing yet."
+    },
+    "sources": [
+      { "label": "DCD: Series D $400M at $4.4B", "url": "https://www.datacenterdynamics.com/en/news/photonic-computing-company-lightmatter-achieves-44bn-valuation-from-400m-series-d-funding-round/" },
+      { "label": "Reuters via AOL: CEO on last private round", "url": "https://www.aol.com/news/photonic-startup-lightmatter-raises-400-131449997.html" }
+    ],
+    "deals": [],
+    "watch": []
   },
   {
     "id": "qcom", "name": "Qualcomm", "ticker": "QCOM", "exchange": "Nasdaq", "hq": "San Diego, CA, US",
