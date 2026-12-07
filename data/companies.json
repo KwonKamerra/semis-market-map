@@ -38,7 +38,7 @@
 
   {
     "id": "nvda", "name": "NVIDIA", "ticker": "NVDA", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
-    "layer": "chips", "subsegment": "compute", "also_in": ["chips/networking"],
+    "layer": "chips", "subsegment": "compute", "also_in": ["chips/connectivity"],
     "model": "Fabless", "filing": "10-K", "fye": "Last Sunday of January",
     "what": "GPUs and full AI data-center systems (accelerators, networking, software such as CUDA). Manufactured mostly by TSMC.",
     "why": "The center of AI hardware demand. Its guidance moves suppliers across every other layer.",
@@ -78,7 +78,7 @@
   },
   {
     "id": "avgo", "name": "Broadcom", "ticker": "AVGO", "exchange": "Nasdaq", "hq": "Palo Alto, CA, US",
-    "layer": "chips", "subsegment": "networking", "also_in": [],
+    "layer": "chips", "subsegment": "custom", "also_in": ["chips/connectivity"],
     "model": "Fabless", "filing": "10-K", "fye": "Sunday closest to Oct 31",
     "what": "Networking and custom AI chips (ASICs) for hyperscalers, broadband and wireless chips, plus a large infrastructure-software business (VMware).",
     "why": "The leading custom-silicon partner for hyperscalers, and the industry's most active large-scale acquirer.",
@@ -93,7 +93,7 @@
   },
   {
     "id": "mrvl", "name": "Marvell Technology", "ticker": "MRVL", "exchange": "Nasdaq", "hq": "Santa Clara, CA, US",
-    "layer": "chips", "subsegment": "networking", "also_in": [],
+    "layer": "chips", "subsegment": "connectivity", "also_in": ["chips/custom"],
     "model": "Fabless", "filing": "10-K", "fye": "Saturday nearest Jan 31",
     "what": "Data-center connectivity (optical DSPs, switching), custom AI chips, and storage chips.",
     "why": "A leading custom-silicon partner to hyperscalers, now acquiring Lumentum to add optical components.",
@@ -120,7 +120,7 @@
   },
   {
     "id": "mediatek", "name": "MediaTek", "ticker": "2454.TW", "exchange": "Taiwan Stock Exchange", "hq": "Hsinchu, Taiwan",
-    "layer": "chips", "subsegment": "mobile", "also_in": [],
+    "layer": "chips", "subsegment": "mobile", "also_in": ["chips/custom"],
     "model": "Fabless", "filing": "None (not an SEC filer)", "fye": "Dec 31",
     "what": "Smartphone, TV and connectivity chips; growing custom-ASIC work.",
     "why": "Qualcomm's main competitor in smartphone processors, especially outside premium phones.",
@@ -132,7 +132,7 @@
     "layer": "chips", "subsegment": "memory", "also_in": [],
     "model": "IDM", "filing": "10-K", "fye": "Thursday closest to Aug 31",
     "what": "DRAM (including HBM) and NAND flash; designs and manufactures in its own fabs.",
-    "why": "The only US-listed DRAM maker. Its 10-K is the best way to learn the memory cycle.",
+    "why": "The only US-headquartered DRAM maker. Its 10-K is the best way to learn the memory cycle.",
     "deals": [],
     "watch": []
   },
@@ -146,13 +146,15 @@
     "watch": []
   },
   {
-    "id": "skhynix", "name": "SK Hynix", "ticker": "000660.KS", "exchange": "Korea Exchange", "hq": "Icheon, South Korea",
+    "id": "skhynix", "name": "SK Hynix", "ticker": "SKHY", "exchange": "Nasdaq (ADR) / Korea Exchange (000660)", "hq": "Icheon, South Korea",
     "layer": "chips", "subsegment": "memory", "also_in": [],
-    "model": "IDM", "filing": "None (not an SEC filer)", "fye": "Dec 31",
+    "model": "IDM", "filing": "20-F", "fye": "Dec 31",
     "what": "DRAM and NAND; an early leader in HBM for AI accelerators.",
     "why": "A key HBM supplier to NVIDIA. Its HBM share is a core AI supply-chain question.",
     "deals": [{ "year": 2021, "deal": "Acquired Intel's NAND business (now Solidigm), first closing", "status": "closed" }],
-    "watch": []
+    "watch": [
+      { "date": "2026-07", "text": "Listed ADRs on Nasdaq on July 10, 2026 under SKHY; 10 ADRs equal one Korean common share. Priced at $149, raising about $26.5 billion (Reuters).", "source": "https://www.nst.com.my/amp/business/corporate/2026/07/1484990/sk-hynix-raises-us265-billion-us-offering-after-pricing-adrs" }
+    ]
   },
   {
     "id": "txn", "name": "Texas Instruments", "ticker": "TXN", "exchange": "Nasdaq", "hq": "Dallas, TX, US",

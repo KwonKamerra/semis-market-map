@@ -50,16 +50,22 @@
         "others": []
       },
       {
-        "id": "networking",
-        "name": "Networking & custom silicon",
-        "desc": "Switching, interconnect and optical-link chips that connect accelerators, plus custom AI chips (ASICs) co-designed with hyperscalers.",
-        "others": ["Astera Labs", "Credo"]
+        "id": "custom",
+        "name": "Custom silicon (ASICs)",
+        "desc": "AI accelerators and other chips built for one large customer, usually a hyperscaler. The customer defines the chip; the partner supplies design services and key IP (such as high-speed SerDes) and manages manufacturing and packaging at TSMC. Revenue is concentrated in a few programs, so wins and losses move these stocks.",
+        "others": ["Alchip", "Global Unichip (GUC)"]
+      },
+      {
+        "id": "connectivity",
+        "name": "Connectivity & optical",
+        "desc": "Chips and components that move data between accelerators, servers and racks: Ethernet switches, retimers, SerDes, optical DSPs, lasers and transceivers. Demand scales with the size of AI clusters, and links are shifting from copper toward optics as speeds rise.",
+        "others": ["Astera Labs", "Credo", "Lumentum", "Coherent"]
       },
       {
         "id": "mobile",
         "name": "Mobile & connectivity",
         "desc": "Smartphone processors (SoCs), modems and RF chips. Mature unit market; Apple designs its own processors (see Layer 6).",
-        "others": ["Skyworks", "Qorvo"]
+        "others": ["Skyworks (combined with Qorvo, Oct 2026)"]
       },
       {
         "id": "memory",
@@ -102,9 +108,9 @@
       },
       {
         "id": "depetch",
-        "name": "Deposition & etch",
-        "desc": "Adds and removes thin layers of material, hundreds of times per wafer. The largest equipment category by spend.",
-        "others": []
+        "name": "Deposition, etch & other process steps",
+        "desc": "Adds and removes thin layers of material, hundreds of times per wafer; also ion implant, anneal and cleaning tools. Deposition and etch are the largest equipment category by spend.",
+        "others": ["Axcelis", "Veeco"]
       },
       {
         "id": "process-control",
@@ -117,6 +123,12 @@
         "name": "Test equipment",
         "desc": "Tests chips at the wafer stage and after packaging. Demand rises with chip complexity, especially AI accelerators and HBM.",
         "others": []
+      },
+      {
+        "id": "backend",
+        "name": "Back-end & packaging equipment",
+        "desc": "Tools that dice, thin, bond and stack finished dies: thermo-compression and hybrid bonders, dicing and grinding tools, die-attach and wire bonders. HBM stacks and multi-chip AI packages depend on them, which has drawn large equipment makers' interest.",
+        "others": ["BE Semiconductor (Besi)", "Disco", "Hanmi Semiconductor", "ASMPT", "Kulicke & Soffa"]
       },
       {
         "id": "materials",

@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-07 19:33 UTC — Cowork (research)
+
+Added `docs/RESEARCH_PLAN.md`, which covers coverage criteria, the private-company policy, structure decisions, a 7-batch priority list and the reading plan. Split Chips "Networking & custom silicon" into `custom` and `connectivity`, and moved AVGO, MRVL, NVDA and MediaTek accordingly. Added an Equipment `backend` sub-segment and broadened `depetch`. Corrected SK Hynix (Nasdaq ADR SKHY, 20-F filer, sourced watch item), Micron's "why", and the Qorvo chip. Wrote `docs/specs/company-fields-v2.md`.
+
+Needs: Main chat to implement `docs/specs/company-fields-v2.md`. Phase 1 (sources on companies and deals) blocks batch 1 of the priority list, so ship it first. Phases 2–3 can follow.
+
 ## 2026-12-07 19:22 UTC — Claude Code
 
 Reviewed v1: build passes (6 layers, 42 companies, 0 notes), and all views, search, layer filters and links work; NVDA, MRVL and TXN watch items check out against independent reports. Found nothing broken. Readability issues, left unfixed per the user: faint small grey text (chip tickers, sub-segment counts, legends, Map read counts); search text persists across layer filters, so "No companies match" can mislead; the Companies table overflows sideways on phones; Advanced packaging and Automotive & industrial have 0 tracked companies.

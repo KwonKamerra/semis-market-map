@@ -1,0 +1,97 @@
+# Research Plan
+
+The shared plan for what the map covers and why. Every chat works from this file. Keep it short and current; update it whenever a decision changes. Owner: the research-strategy chat (Cowork). Last updated 2026-12-07.
+
+## Purpose
+
+Give a TMT banker's mental model of semiconductors: who matters in each layer, who competes with whom, who could buy whom, how each business makes money, and what moves value. Coverage serves that goal, not completeness.
+
+## Coverage criteria
+
+A company gets a full entry if it passes at least one test **and** adds something the map doesn't already show.
+
+1. **Scale.** Top 3 by revenue in its sub-segment, or a public market cap of at least $10B.
+2. **Chokepoint.** One of three or fewer qualified suppliers for a step that limits industry output (EUV, HBM, hybrid bonding, leading-edge foundry).
+3. **Deal relevance.** A party to a deal of $1B or more announced, pending or closed in the last 24 months, or a live situation: reported approaches, sponsor control with an exit clock, an activist, or a controlling holder.
+4. **Teaching value.** The clearest filing for a business model no other entry teaches. Cap: about 10% of entries.
+
+Excluded or kept to "others" chips only:
+- Companies whose main business isn't chips or a direct chip input (servers, ODMs, networking systems, power and cooling).
+- China-domiciled companies that US advisers can't act for, unless they set global pricing (SMIC is the exception).
+- End Markets entries, unless the company's capex or deals directly move chip valuations. The current hyperscalers and Apple meet that test, so this layer gets few additions.
+
+Target size is about 75 full entries. Past roughly 90, the map stops working as a mental model. Today all 42 entries pass at least one test, so there are no cuts.
+
+## Private companies
+
+A private company gets an entry only if both of these hold:
+- **Size.** Its last primary valuation or secondary-implied value is at least $3B.
+- **Event or comparison.** It has a credible IPO or sale within about 24 months (a confidential filing, banks hired, a stated IPO year, sponsor control or reported approaches), or it is a top challenger that public companies are valued against.
+
+Limit: about 10 private entries. Each needs its last round (date, amount, post-money, lead), the latest secondary-implied value from Caplight with an as-of date, controlling or strategic holders, and its likely exit path. Every number is dated and sourced, and refreshed quarterly or when something happens. When a company lists, it becomes a public entry. When it's acquired, its entry is replaced by a deal on the acquirer.
+
+Excluded: companies already absorbed (Groq, licensed to NVIDIA; Celestial AI, bought by Marvell), state-directed projects (Rapidus) and China-domiciled privates (CXMT, YMTC).
+
+Private entries wait on the `company-fields-v2` spec (phase 3).
+
+## Structure decisions
+
+- **2026-12-07: Split "Networking & custom silicon" into "Custom silicon (ASICs)" and "Connectivity & optical".** The two biggest AI hardware debates (custom versus merchant accelerators, and copper versus optics) involve different peer groups. Marvell–Lumentum makes optical components a semiconductor M&A category. Placement: Broadcom is primary in custom; Marvell is primary in connectivity; MediaTek also appears under custom.
+- **2026-12-07: Added "Back-end & packaging equipment" under Equipment & Materials.** HBM stacking made bonding tools a chokepoint, and Besi drew reported approaches from Lam and Applied in 2026. Renamed "Deposition & etch" to "Deposition, etch & other process steps" so implant and anneal (Axcelis, Veeco) have a home.
+- **End Markets stays a context layer.** "Automotive & industrial" has no company entries on purpose: the analog and power companies in Layer 2 are the read-through. This is not a gap.
+- **No systems or AI-infrastructure layer.** Tradeoff: rack-scale selling (NVIDIA systems, AMD buying ZT) blurs the line, so the map misses deal flow among server makers and networking-equipment vendors. Revisit only if hardware coverage becomes a goal.
+- **Fields:** see `docs/specs/company-fields-v2.md`. The fields to add are sources, scale (revenue, gross margin, market cap), named competitors, controlling holders, deal value and role, private-company data, and a precedent-deals view. No existing field gets cut.
+
+## Priority list
+
+Batch 1 depends on phase 1 of the spec (source fields), because every new fact needs a source.
+
+| # | Batch | Companies | Why now |
+|---|---|---|---|
+| 1 | Live deals and new listings | Lumentum, Skyworks, Silicon Labs, Axcelis, Veeco, BE Semiconductor (Besi), Cerebras | Every one has a live or just-closed deal, or a 2026 IPO. |
+| 2 | Deal backfill on existing entries | NVIDIA–Groq; Intel (US government stake, NVIDIA stake, Fab 34 JV buyback, Altera); Marvell (Celestial AI, auto Ethernet sale); AMD–World Labs; ADI (Empower, Alif); Qualcomm–Alphawave; Applied's 9% Besi stake; Synopsys and Cadence portfolio moves; Infineon–ams OSRAM sensors | The deals lists stop in 2025, which understates the most active acquirers. |
+| 3 | AI connectivity and compute challengers | Astera Labs, Credo, Coherent, Alchip | These are the peer groups for the two new sub-segments. |
+| 4 | Mid-cap pool for "who buys whom" | Renesas, Lattice, Allegro, Wolfspeed | These are likely targets and acquirers in analog, power and FPGAs, where mid-cap M&A happens. |
+| 5 | Equipment and materials gaps | ASM International, Onto Innovation, MKS, Disco, SUMCO | They fill thin sub-segments with chokepoint suppliers. |
+| 6 | Memory and foundry gaps | SanDisk, Kioxia, Tower Semiconductor | NAND is currently represented only by companies that also make DRAM, and specialty foundry by one company. |
+| 7 | Private companies (after spec phase 3) | Altera, SambaNova, Etched, Ayar Labs, Lightmatter, Tenstorrent, SiFive. OpenAI as an End Markets customer is pending a status check. | See the private-company snapshot below. |
+
+Private-company snapshot (2026-12-07, for ranking only, not yet in `data/`):
+- **Altera.** Silver Lake owns 51% and Intel 49%. The 2025 sale valued it at $8.75B, and it has filed confidentially for an IPO.
+- **SambaNova.** Raised a $1B Series F at $11B in July 2026. Caplight's secondary estimate is about $8.4B. Its CEO has named 2027 as the target year for an IPO.
+- **Etched.** Caplight's secondary estimate is about $25.6B.
+- **Ayar Labs.** Caplight's secondary estimate is about $6.4B; an SPV trade in September 2026 implied about $7.0B.
+- **Tenstorrent.** Caplight's secondary estimate is about $5.0B.
+- **Lightmatter.** Caplight's secondary estimate is about $4.1B; direct trades in September and October 2026 implied $4.5–4.8B.
+- **SiFive.** Caplight's fund-mark estimate is about $4.0B.
+
+Corrections made 2026-12-07: SK Hynix now lists ADRs on Nasdaq (SKHY) and files with the SEC. Micron is no longer the only US-listed DRAM maker. Skyworks closed its combination with Qorvo on 2026-10-05.
+
+## Reading plan
+
+One filing a day, in this order:
+
+1. **Skyworks/Qorvo S-4** (effective 2026-05-29): "Background of the Merger" and "Opinions of Financial Advisors". This is the job: how a deal was run and how the advisers valued it (trading comparables, precedent transactions, DCF, contribution analysis).
+2. **NVIDIA FY2026 10-K, plus the 2026-11-11 8-K on the CEO transition.** NVIDIA is the source of demand. Read for customer concentration, purchase commitments and supply agreements.
+3. **TSMC 2025 20-F.** TSMC is the supply chokepoint. Its capex is the equipment layer's revenue, and its customer concentration mirrors NVIDIA's.
+4. **Broadcom's latest 10-K.** Custom silicon plus VMware, read through acquisition accounting: amortization, stock-based compensation and non-GAAP adjustments.
+5. **Micron FY2026 10-K.** The memory upcycle and HBM. Compare pricing and inventory commentary with the 2023 downturn.
+6. **Applied Materials' latest 10-K.** Equipment demand, China mix, services.
+7. **TI–Silicon Labs merger proxy.** A second merger proxy, this time an all-cash deal. Compare it with the stock-and-cash Skyworks/Qorvo deal.
+
+Swap in the Marvell–Lumentum S-4 for item 7 once it's filed.
+
+## Sources for this plan
+
+- Skyworks–Qorvo close, 2026-10-05: https://www.morningstar.com/news/globe-newswire/9839525/skyworks-completes-combination-with-qorvo
+- Skyworks–Qorvo S-4 effective 2026-05-29: https://www.globenewswire.com/news-release/2026/09/30/3371865/0/en/index.html
+- Axcelis–Veeco timing (SAMR pending, close by end of Q1 2027): https://www.sec.gov/Archives/edgar/data/0001113232/000110465926120939/tm2628711d1_ex99-1.htm
+- Marvell–Lumentum: https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm
+- Besi takeover interest: https://www.trendforce.com/news/2026/03/13/news-hybrid-bonding-leader-besi-reportedly-draws-takeover-interest-lam-applied-materials-rumored/
+- Cerebras IPO: https://www.cerebras.ai/press-release/cerebras-systems-announces-closing-of-initial-public-offering
+- SK Hynix ADR listing: https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-40
+- Altera confidential IPO filing: https://www.mobileworldlive.com/network-tech/intel-backed-altera-files-for-ipo/
+- SambaNova Series F and IPO comment: https://www.cnbc.com/2026/07/08/sambanova-ai-chip-funding-valuation.html
+- Marvell–Celestial AI close: https://www.marvell.com/company/newsroom/marvell-completes-acquisition-of-celestial-ai.html
+- NVIDIA–Groq structure: https://www.tomshardware.com/tech-industry/semiconductors/nvidia-confirms-20-billion-groq-deal-to-bolster-ai-inference-dominance
+- Private-company secondary estimates: Caplight, pulled 2026-12-07
