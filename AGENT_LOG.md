@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-08 04:21 UTC — Claude Code
+
+Restarted `scripts/serve.py` with the new code; it's running on localhost:8000. Added 31 of the 33 missing logos (spec item 4), each cropped and checked at 18px with the monochrome filter; sources are in `assets/logos/SOURCES.md` (21 public-domain Commons files, 10 from company sites or GitHub). TSMC now has a clean wordmark. Kept the existing Micron mark. SambaNova (PNG only) and Ayar Labs (site down) stay as letter squares. Readable but weak at 18px: Texas Instruments, Skyworks, GlobalFoundries and ASE, where tiny text sits beside a small mark.
+
+Needs: Nothing. The user can swap any weak logo for the letter square by deleting its file.
+
 ## 2026-12-08 01:43 UTC — Cowork (main)
 
 Implemented all three phases of `docs/specs/home-and-logging.md`. All 11 done-criteria passed in a browser against a live `serve.py` and a test git remote, along with a layer-complete toast and hostile-input checks on the note API.
