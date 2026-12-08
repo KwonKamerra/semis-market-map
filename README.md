@@ -5,10 +5,10 @@ A personal research tool that maps the semiconductor value chain (its layers, th
 ## Run it
 
 ```
-python3 scripts/serve.py   # builds, opens http://localhost:8000, saves reading ticks to the repo
+python3 scripts/serve.py   # builds, opens http://localhost:8000, saves notes to the repo
 ```
 
-`serve.py` writes each tick on the "Next to read" panel to `data/read.json`, then commits and pushes that file alone a few seconds later, so other devices and the other Claude sessions see it (`--no-push` keeps it local). Opening `index.html` directly still works after `python3 scripts/build.py` and shows ticks already in the repo, but new ticks made that way stay in that browser and never reach the repo. If the server stops while the page is open, ticks are held in the browser and saved to the repo the next time the page is opened through `serve.py`.
+A read is a note file in `notes/`; there is no other read state. "Mark read" on the home page or any company page opens a short form, and `serve.py` writes the note, rebuilds the site and, a few seconds after the last change, commits and pushes that file alone (`--no-push` keeps it local). Opening `index.html` straight from disk still shows everything after `python3 scripts/build.py`, but can't save: the form keeps your draft and tells you to start `serve.py`.
 
 Re-run the build after pulling or after editing anything in `data/` or `notes/`.
 
@@ -16,7 +16,9 @@ Re-run the build after pulling or after editing anything in `data/` or `notes/`.
 
 - `data/layers.json`: the six layers, their sub-segments, dynamics, and a `view` field for my own take (blank until I write it).
 - `data/companies.json`: one entry per company. Facts only. `sources` lists the URLs behind an entry; every `watch` item and every deal from 2025 on must carry a `source` (https). See `docs/specs/company-fields-v2.md` for the full field list.
-- `data/reading.json`: the reading queue research maintains; the Map page shows the next three unread items. Ticks are saved to `data/read.json` by `serve.py`; an item also counts as read once a note matches its `company`, `doc` and `period`.
-- `notes/`: one markdown file per document read. Start from `notes/_template.md`.
+- `data/reading.json`: the reading queue research maintains; the home page shows the first unread item. An item counts as read once a note has `reading: <item id>`, or matches its `company`, `doc` and `period`.
+- `notes/`: one markdown file per document read, normally written from the site. The format is in `notes/_template.md`, and is defined in code in `scripts/build.py` (`format_note`, `parse_answers`).
+- `assets/logos/`: monochrome company logos (`<company-id>.svg`), with sources in `SOURCES.md`. Companies without a file get a two-letter square.
 - `scripts/build.py`: validates everything and bundles it for the site. A failed check means nothing is written.
-- `index.html`, `assets/`: the static site (Map, Companies, Reading log). Markdown libraries are vendored in `assets/vendor/`.
+- `scripts/serve.py`: local server; `POST /api/note` creates or edits a note (localhost and JSON only).
+- `index.html`, `assets/`: the static site (Map, Reading log, company and layer pages, header search).

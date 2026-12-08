@@ -11,5 +11,5 @@ Rules for any agent working in this repo:
 
 5. **Content lives in `data/` and `notes/`, not in the HTML.** After changing either, run `python3 scripts/build.py`; it must pass before you commit. `data/bundle.js` is generated and gitignored.
 6. **Facts need sources; views belong to the user.** Don't add financial figures, deal terms or current events to `data/` without a source. Leave each layer's `view` field and the opinion sections of notes for the user to write; you can challenge them, not write them.
-7. **Notes:** filename `notes/YYYY-MM-DD-<company-id>-<doc>.md`, front matter per `notes/_template.md`, `company` must be an id in `data/companies.json`.
-8. **`data/read.json` belongs to the user's ticks.** `scripts/serve.py` writes, commits and pushes it when the user checks off reading items. Read it to see what the user has read; don't edit it by hand.
+7. **Notes:** filename `notes/YYYY-MM-DD-<company-id>-<doc-slug>.md`, front matter per `notes/_template.md`, `company` must be an id in `data/companies.json`. A note is the only record that something was read.
+8. **`scripts/serve.py` writes notes.** When the user clicks Mark read on the site, `serve.py` saves the note to `notes/`, rebuilds, then commits and pushes it. Read notes to see what the user has read and thinks. Don't edit the user's answers in them; fix front matter only if asked.

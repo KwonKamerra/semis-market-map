@@ -3,6 +3,9 @@
 
 Usage: python3 scripts/build.py
 Exits non-zero (and writes nothing) if any check fails.
+
+The note-file format (front matter + four answer sections) is defined here and
+shared with scripts/serve.py, which writes notes from the site.
 """
 
 import json
@@ -14,14 +17,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 NOTES = ROOT / "notes"
+LOGOS = ROOT / "assets" / "logos"
 OUT = DATA / "bundle.js"
 
 FILINGS = {"10-K", "20-F", "None (not an SEC filer)", "Private"}
-READING_REQUIRED = ("id", "doc", "title", "url", "why")
+READING_REQUIRED = ("id", "company", "doc", "title", "url", "why")
 DEAL_STATUSES = {"closed", "pending", "terminated", "blocked"}
 REQUIRED_NOTE_KEYS = ("title", "company", "doc", "date_read")
+NOTE_KEYS_ORDER = ("title", "company", "doc", "period", "date_read", "reading", "source")
 SOURCED_DEAL_YEAR = 2025  # deals from this year on must carry a source
 FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?(.*)\Z", re.S)
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
+
+# The four answer sections of a note, in file order: (key, heading).
+SECTIONS = (
+    ("what", "What it does"),
+    ("surprised", "What surprised me"),
+    ("unclear", "What I still don't get"),
+    ("other", "Other notes"),
+)
+HEADING_TO_KEY = {heading.lower(): key for key, heading in SECTIONS}
 
 
 def load_json(name):
@@ -29,8 +44,42 @@ def load_json(name):
         return json.load(f)
 
 
-def parse_note(path):
-    text = path.read_text(encoding="utf-8")
+# ── Note format ──────────────────────────────────────
+
+
+def parse_answers(body):
+    """Split a note body into the four answers plus any other text (hand-written extras)."""
+    answers = {key: [] for key, _ in SECTIONS}
+    extra, current = [], None
+    for line in HTML_COMMENT.sub("", body).splitlines():
+        if line.startswith("## "):
+            key = HEADING_TO_KEY.get(line[3:].strip().lower())
+            if key:
+                current = key
+                continue
+            current = None
+        if line.startswith("\\#"):
+            line = line[1:]  # answers escape a leading "#" so it can't become a heading
+        (answers[current] if current else extra).append(line)
+    return {k: "\n".join(v).strip() for k, v in answers.items()}, "\n".join(extra).strip()
+
+
+def format_note(meta, answers):
+    """Render a note file. Front-matter values are single-line; answers keep their line breaks."""
+    lines = ["---"]
+    for key in NOTE_KEYS_ORDER:
+        value = meta.get(key)
+        if value:
+            lines.append(f"{key}: {' '.join(str(value).split())}")
+    lines.append("---")
+    for key, heading in SECTIONS:
+        text = (answers.get(key) or "").strip().replace("\r\n", "\n")
+        text = "\n".join("\\" + ln if ln.startswith("#") else ln for ln in text.splitlines())
+        lines += ["", f"## {heading}"] + ([text] if text else [])
+    return "\n".join(lines) + "\n"
+
+
+def parse_note_text(text, slug):
     m = FRONT_MATTER.match(text)
     if not m:
         return None, "missing front matter (--- ... ---) at top of file"
@@ -45,13 +94,20 @@ def parse_note(path):
     missing = [k for k in REQUIRED_NOTE_KEYS if not meta.get(k)]
     if missing:
         return None, f"missing front-matter keys: {', '.join(missing)}"
-    try:
-        datetime.strptime(meta["date_read"], "%Y-%m-%d")
-    except ValueError:
-        return None, f"date_read must be YYYY-MM-DD, got {meta['date_read']!r}"
-    meta["slug"] = path.stem
-    meta["body"] = m.group(2).strip()
+    errs = []
+    check_date(meta["date_read"], "%Y-%m-%d", "date_read", errs)
+    if errs:
+        return None, errs[0]
+    meta["slug"] = slug
+    meta["answers"], meta["extra"] = parse_answers(m.group(2))
     return meta, None
+
+
+def parse_note(path):
+    return parse_note_text(path.read_text(encoding="utf-8"), path.stem)
+
+
+# ── Checks ───────────────────────────────────────────
 
 
 def check_url(url, where, errors):
@@ -72,7 +128,7 @@ def check_date(value, fmt, where, errors):
 
 
 def check_private(c, errors):
-    """Spec company-fields-v2 3a: private companies carry a sourced last round."""
+    """Private companies carry a sourced last round (spec company-fields-v2 3a)."""
     cid, priv = c.get("id"), c.get("private")
     if c.get("filing") != "Private":
         if priv is not None:
@@ -90,8 +146,37 @@ def check_private(c, errors):
         check_date(sec["as_of"], "%Y-%m-%d", f"{cid}: private.secondary.as_of", errors)
 
 
+def check_company(c, subsegments, errors):
+    cid = c.get("id")
+    if f"{c.get('layer')}/{c.get('subsegment')}" not in subsegments:
+        errors.append(f"{cid}: unknown layer/subsegment {c.get('layer')}/{c.get('subsegment')}")
+    for extra in c.get("also_in", []):
+        if extra not in subsegments:
+            errors.append(f"{cid}: unknown also_in {extra!r}")
+    if c.get("filing") not in FILINGS:
+        errors.append(f"{cid}: filing must be one of {sorted(FILINGS)}")
+    for i, src in enumerate(c.get("sources") or []):
+        if not src.get("label"):
+            errors.append(f"{cid}: sources[{i}] needs a label")
+        check_url(src.get("url"), f"{cid}: sources[{i}]", errors)
+    for d in c.get("deals", []):
+        where = f"{cid}: deal {d.get('year')} {d.get('deal', '')[:40]!r}"
+        if d.get("status") not in DEAL_STATUSES:
+            errors.append(f"{where}: status {d.get('status')!r} not in {sorted(DEAL_STATUSES)}")
+        if "source" in d:
+            check_url(d["source"], where, errors)
+        elif isinstance(d.get("year"), int) and d["year"] >= SOURCED_DEAL_YEAR:
+            errors.append(f"{where}: deals from {SOURCED_DEAL_YEAR} on need a source")
+    check_private(c, errors)
+    for w in c.get("watch", []):
+        if not w.get("source"):
+            errors.append(f"{cid}: every watch item needs a source")
+        else:
+            check_url(w["source"], f"{cid}: watch {w.get('date')}", errors)
+
+
 def load_reading(ids, errors):
-    """Spec company-fields-v2 3b: the reading queue research maintains in data/reading.json."""
+    """The reading queue research maintains in data/reading.json."""
     path = DATA / "reading.json"
     if not path.exists():
         return {"updated": None, "items": []}
@@ -109,79 +194,34 @@ def load_reading(ids, errors):
         seen_ids.add(item.get("id"))
         if item.get("url"):
             check_url(item["url"], where, errors)
-        if "company" in item and item["company"] not in ids:
+        if item.get("company") and item["company"] not in ids:
             errors.append(f"{where}: company {item['company']!r} is not an id in companies.json")
         if "filed" in item:
             check_date(item["filed"], "%Y-%m-%d", f"{where}: filed", errors)
     return reading
 
 
-def load_read_state(reading, errors, warnings_out):
-    """data/read.json: reading-queue items the user ticked, written by scripts/serve.py."""
-    path = DATA / "read.json"
-    if not path.exists():
-        return {}
-    read = load_json("read.json").get("read", {})
-    if not isinstance(read, dict):
-        errors.append("read.json: `read` must be an object of {item id: YYYY-MM-DD}")
-        return {}
-    known = {item.get("id") for item in reading.get("items", [])}
-    for item_id, when in read.items():
-        check_date(when, "%Y-%m-%d", f"read.json: {item_id}", errors)
-        if item_id not in known:
-            warnings_out.append(item_id)
-    return read
+# ── Build ────────────────────────────────────────────
 
 
 def main():
-    errors = []
-    warnings = []
+    errors, no_sources, notes_warnings = [], [], []
     layers = load_json("layers.json")
     companies = load_json("companies.json")
 
-    subsegments = {}
-    for layer in layers:
-        for sub in layer["subsegments"]:
-            subsegments[f"{layer['id']}/{sub['id']}"] = sub
-
-    seen = set()
+    subsegments = {f"{l['id']}/{s['id']}": s for l in layers for s in l["subsegments"]}
+    ids = set()
     for c in companies:
-        cid = c.get("id")
-        if cid in seen:
-            errors.append(f"companies.json: duplicate id {cid!r}")
-        seen.add(cid)
-        if f"{c.get('layer')}/{c.get('subsegment')}" not in subsegments:
-            errors.append(f"{cid}: unknown layer/subsegment {c.get('layer')}/{c.get('subsegment')}")
-        for extra in c.get("also_in", []):
-            if extra not in subsegments:
-                errors.append(f"{cid}: unknown also_in {extra!r}")
-        if c.get("filing") not in FILINGS:
-            errors.append(f"{cid}: filing must be one of {sorted(FILINGS)}")
-        sources = c.get("sources") or []
-        if not sources:
-            warnings.append(cid)
-        for i, src in enumerate(sources):
-            if not src.get("label"):
-                errors.append(f"{cid}: sources[{i}] needs a label")
-            check_url(src.get("url"), f"{cid}: sources[{i}]", errors)
-        for d in c.get("deals", []):
-            where = f"{cid}: deal {d.get('year')} {d.get('deal', '')[:40]!r}"
-            if d.get("status") not in DEAL_STATUSES:
-                errors.append(f"{where}: status {d.get('status')!r} not in {sorted(DEAL_STATUSES)}")
-            if "source" in d:
-                check_url(d["source"], where, errors)
-            elif isinstance(d.get("year"), int) and d["year"] >= SOURCED_DEAL_YEAR:
-                errors.append(f"{where}: deals from {SOURCED_DEAL_YEAR} on need a source")
-        check_private(c, errors)
-        for w in c.get("watch", []):
-            if not w.get("source"):
-                errors.append(f"{cid}: every watch item needs a source")
-            else:
-                check_url(w["source"], f"{cid}: watch {w.get('date')}", errors)
+        if c.get("id") in ids:
+            errors.append(f"companies.json: duplicate id {c.get('id')!r}")
+        ids.add(c.get("id"))
+    for c in companies:
+        if not c.get("sources"):
+            no_sources.append(c.get("id"))
+        check_company(c, subsegments, errors)
 
-    reading = load_reading(seen, errors)
-    stale_read = []
-    read_state = load_read_state(reading, errors, stale_read)
+    reading = load_reading(ids, errors)
+    reading_ids = {item.get("id") for item in reading.get("items", [])}
 
     notes = []
     for path in sorted(NOTES.glob("*.md")):
@@ -191,18 +231,20 @@ def main():
         if err:
             errors.append(f"notes/{path.name}: {err}")
             continue
-        if meta["company"] not in seen:
+        if meta["company"] not in ids:
             errors.append(f"notes/{path.name}: company {meta['company']!r} is not an id in companies.json")
             continue
+        if meta.get("reading") and meta["reading"] not in reading_ids:
+            notes_warnings.append(f"{path.name} (reading: {meta['reading']})")
         notes.append(meta)
     notes.sort(key=lambda n: (n["date_read"], n["slug"]), reverse=True)
 
-    if warnings:
-        print(f"Warning: {len(warnings)} of {len(companies)} companies have no sources: {', '.join(warnings)}")
+    logos = sorted(p.stem for p in LOGOS.glob("*.svg")) if LOGOS.exists() else []
 
-    if stale_read:
-        print(f"Note: read.json lists ids no longer in reading.json (kept, ignored): {', '.join(stale_read)}")
-
+    if no_sources:
+        print(f"Warning: {len(no_sources)} of {len(companies)} companies have no sources: {', '.join(no_sources)}")
+    if notes_warnings:
+        print(f"Note: these notes point at reading ids no longer in reading.json (fine once items rotate out): {', '.join(notes_warnings)}")
     if errors:
         print("Build failed:", file=sys.stderr)
         for e in errors:
@@ -215,10 +257,11 @@ def main():
         "companies": companies,
         "notes": notes,
         "reading": reading,
-        "read": read_state,
+        "logos": logos,
     }
     OUT.write_text("window.SEMIS = " + json.dumps(bundle, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"Built {OUT.relative_to(ROOT)}: {len(layers)} layers, {len(companies)} companies, {len(notes)} notes, {len(reading['items'])} reading items")
+    print(f"Built {OUT.relative_to(ROOT)}: {len(layers)} layers, {len(companies)} companies, "
+          f"{len(notes)} notes, {len(reading['items'])} reading items, {len(logos)} logos")
     return 0
 
 

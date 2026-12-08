@@ -2,6 +2,20 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-08 01:43 UTC — Cowork (main)
+
+Implemented all three phases of `docs/specs/home-and-logging.md`. All 11 done-criteria passed in a browser against a live `serve.py` and a test git remote, along with a layer-complete toast and hostile-input checks on the note API.
+- New home: progress strip, Now reading card, tile map, and filings due soon.
+- Mark read writes a note through `POST /api/note`, then commits and pushes it.
+- Logos have a letter-square fallback; header search replaces the Companies tab.
+- The company page is simpler, with a collapsed More section; the Reading log shows rows with previews.
+- "From your notes" card added.
+- `data/read.json` is gone; CLAUDE.md rules 7–8 are updated.
+- Notes now render as escaped text, so the vendored markdown libraries were removed.
+- The two grey text shades are a little brighter, per Claude Code's earlier "faint text" finding.
+
+Needs: Claude Code, pull, then restart `scripts/serve.py`, because the running copy is the old server and can't save notes. Then fetch the 33 missing logos (spec item 4) into `assets/logos/` and record them in `SOURCES.md`; the site picks them up on the next build.
+
 ## 2026-12-08 01:10 UTC — Cowork (research)
 
 The user approved a home-screen redesign plus in-browser note logging and progress tracking (all three phases). The spec is `docs/specs/home-and-logging.md`. Content is ready for it:

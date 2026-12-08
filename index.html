@@ -14,16 +14,19 @@
     <span class="header-title">Semis Market Map</span>
     <span class="header-sub" id="builtAt"></span>
   </a>
-  <nav class="header-nav">
-    <a href="#/" data-nav="map">Map</a>
-    <a href="#/companies" data-nav="companies">Companies</a>
-    <a href="#/log" data-nav="log">Reading log</a>
-  </nav>
+  <div class="header-right">
+    <nav class="header-nav">
+      <a href="#/" data-nav="map">Map</a>
+      <a href="#/log" data-nav="log">Reading log</a>
+    </nav>
+    <div class="search-wrap">
+      <input class="search" id="search" type="search" placeholder="Find a company…" autocomplete="off" aria-label="Find a company by name or ticker">
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+  </div>
 </header>
 <main id="main"></main>
 
-<script src="assets/vendor/marked.min.js"></script>
-<script src="assets/vendor/purify.min.js"></script>
 <script src="data/bundle.js"></script>
 <script src="assets/app.js"></script>
 </body>
