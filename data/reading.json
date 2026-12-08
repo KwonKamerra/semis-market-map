@@ -9,7 +9,7 @@
       "title": "NVIDIA 10-K, fiscal 2026",
       "filed": "2026-02-25",
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
-      "why": "Where AI demand shows up first. Read Business, customer concentration, and the purchase and supply commitments in the notes."
+      "why": "Who the biggest customers are, and what NVIDIA has committed to buy from its suppliers (see the notes on purchase obligations)."
     },
     {
       "id": "tsm-20-f-2025",
@@ -19,7 +19,7 @@
       "title": "TSMC 20-F, 2025",
       "filed": "2026-04-16",
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TSM&type=20-F&dateb=&owner=include&count=40",
-      "why": "The supply chokepoint. Read capacity, pricing, customer concentration and capex. TSMC's capex is the equipment layer's revenue."
+      "why": "Capacity, pricing and capex plans, and how concentrated its customers are. TSMC's capex is the equipment makers' revenue."
     },
     {
       "id": "mu-10-k-fy2026",
@@ -29,16 +29,17 @@
       "title": "Micron 10-K, fiscal 2026",
       "filed": "2026-10-09",
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000723125&type=10-K&dateb=&owner=include&count=40",
-      "why": "The memory upcycle and HBM. Read pricing, inventory and capex in MD&A, and how revenue mix shifted to data center."
+      "why": "How HBM changed Micron's pricing, margins and capex, and how much revenue now comes from data centers."
     },
     {
       "id": "swks-qrvo-s-4",
+      "company": "swks",
       "doc": "S-4",
       "period": "2025",
       "title": "Skyworks–Qorvo merger S-4 (joint proxy/prospectus)",
       "filed": "2025-12-04",
       "url": "https://www.sec.gov/Archives/edgar/data/4127/000110465925118508/tm2529220-1_s4.htm",
-      "why": "How a merger is run and valued. Read \"Background of the Mergers\" and the financial advisers' opinions. The final version was filed 2025-12-23."
+      "why": "How the deal came together (\"Background of the Mergers\") and why each board agreed to it."
     },
     {
       "id": "asml-20-f-2025",
@@ -47,7 +48,7 @@
       "period": "FY2025",
       "title": "ASML 20-F, 2025",
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ASML&type=20-F&dateb=&owner=include&count=40",
-      "why": "The EUV monopoly. Read backlog, China share, and how lithography spending tracks customers' capex."
+      "why": "Why EUV has a single supplier, how big the order backlog is, and how much revenue comes from China."
     },
     {
       "id": "txn-10-k-fy2025",
@@ -57,7 +58,7 @@
       "title": "Texas Instruments 10-K, 2025",
       "filed": "2026-02-06",
       "url": "https://www.sec.gov/Archives/edgar/data/97476/0000097476-26-000059-index.html",
-      "why": "The analog cycle and a capex-heavy strategy. Read the 300mm fab buildout, inventory and free cash flow."
+      "why": "How an analog business makes money, why TI is building its own 300mm fabs, and how it manages inventory."
     }
   ]
 }

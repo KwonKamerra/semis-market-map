@@ -272,6 +272,21 @@
     "watch": []
   },
   {
+    "id": "swks", "name": "Skyworks Solutions", "ticker": "SWKS", "exchange": "Nasdaq", "hq": "Irvine, CA, US",
+    "layer": "chips", "subsegment": "mobile", "also_in": ["chips/analog"],
+    "model": "IDM", "filing": "10-K", "fye": "Friday closest to Sep 30",
+    "what": "RF front-end chips for smartphones (amplifiers, filters, switches), plus power-management, timing and mixed-signal chips for auto, industrial and data-center customers. Makes much of its RF output in its own fabs.",
+    "why": "Combined with Qorvo in October 2026, creating the main US-based supplier of phone RF front ends. Its FY2026 10-K still shows Skyworks alone, because the deal closed after year-end.",
+    "sources": [
+      { "label": "Skyworks FY2026 10-K (fiscal year, business description)", "url": "https://www.sec.gov/Archives/edgar/data/0000004127/000000412726000055/swks-20261002.htm" },
+      { "label": "Skyworks: combination with Qorvo completed (2026-10-05)", "url": "https://www.morningstar.com/news/globe-newswire/9839525/skyworks-completes-combination-with-qorvo" }
+    ],
+    "deals": [
+      { "year": 2026, "deal": "Combined with Qorvo", "status": "closed", "source": "https://www.morningstar.com/news/globe-newswire/9839525/skyworks-completes-combination-with-qorvo" }
+    ],
+    "watch": []
+  },
+  {
     "id": "mu", "name": "Micron Technology", "ticker": "MU", "exchange": "Nasdaq", "hq": "Boise, ID, US",
     "layer": "chips", "subsegment": "memory", "also_in": [],
     "model": "IDM", "filing": "10-K", "fye": "Thursday closest to Aug 31",

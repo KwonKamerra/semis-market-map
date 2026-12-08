@@ -8,6 +8,8 @@ Give a TMT banker's mental model of semiconductors: who matters in each layer, w
 
 **Current priority (user, 2026-12-07):** every company sits in the correct section, and its description is accurate. Don't add or maintain financial data (funding, valuations, revenue, margins) unless the user asks. Rule: a company shown in a section never also appears in that section's "others" list.
 
+**What the site is for (user, 2026-12-07):** seeing the landscape, logging short notes on filings read, and tracking reading progress. Laptop only; no phone or hosting work. The approved redesign is specced in `docs/specs/home-and-logging.md`.
+
 ## Coverage criteria
 
 A company gets a full entry if it passes at least one test **and** adds something the map doesn't already show.
@@ -22,7 +24,7 @@ Excluded or kept to "others" chips only:
 - China-domiciled companies that US advisers can't act for, unless they set global pricing (SMIC is the exception).
 - End Markets entries, unless the company's capex or deals directly move chip valuations. The current hyperscalers and Apple meet that test, so this layer gets few additions.
 
-Target size is about 75 full entries. Past roughly 90, the map stops working as a mental model. Today all 42 entries pass at least one test, so there are no cuts.
+**Coverage follows reading (2026-12-07).** Add a company when it enters the reading queue, or when the map looks wrong without it. Every reading-queue item must name a company on the map. There is no size target; above about 70 entries, tiles stop fitting on one screen. Today all 50 entries pass at least one test, so there are no cuts.
 
 ## Private companies
 
@@ -46,7 +48,7 @@ Phase 3 of the spec shipped, and the seven planned private entries were added on
 
 ## Priority list
 
-Phase 1 (source fields) and phase 3 (private companies) have shipped. Batch 7 is done; batch 1 is next.
+Phase 1 (source fields) and phase 3 (private companies) have shipped. Batch 7 is done. Under "coverage follows reading", the batches below are a candidate pool, not a queue: a company moves onto the map when a filing of its enters the reading queue. Skyworks was added on 2026-12-07 for that reason.
 
 | # | Batch | Companies | Why now |
 |---|---|---|---|

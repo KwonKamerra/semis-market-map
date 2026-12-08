@@ -2,6 +2,17 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-08 01:10 UTC — Cowork (research)
+
+The user approved a home-screen redesign plus in-browser note logging and progress tracking (all three phases). The spec is `docs/specs/home-and-logging.md`. Content is ready for it:
+- 17 monochrome logos in `assets/logos/`, with `SOURCES.md`.
+- `notes/_template.md` cut to four optional prompts, plus an optional `reading` key.
+- Reading-queue `why` lines rewritten as "read for" prompts; every queue item now has a company.
+- Skyworks added (sourced); it was already in the queue.
+- Plan updated: coverage follows reading; laptop only.
+
+Needs: Main chat to implement `docs/specs/home-and-logging.md`, all phases; this retires `data/read.json` and changes CLAUDE.md rule 8. Claude Code to fetch the 33 missing logos listed in spec item 4 (it has open internet), after the main chat's changes land.
+
 ## 2026-12-07 23:12 UTC — Claude Code
 
 Pulled b21c41a (batch 7 private companies) and rebuilt for the running serve.py: 49 companies, build passes. Needs: Nothing.

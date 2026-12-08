@@ -65,7 +65,7 @@
         "id": "mobile",
         "name": "Mobile & connectivity",
         "desc": "Smartphone processors (SoCs), modems and RF chips. Mature unit market; Apple designs its own processors (see Layer 6).",
-        "others": ["Skyworks (combined with Qorvo, Oct 2026)"]
+        "others": []
       },
       {
         "id": "memory",
