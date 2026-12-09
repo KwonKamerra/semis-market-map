@@ -152,7 +152,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.split("?")[0] == "/api/health":
-            return self.send_json(200 if self.local_request() else 403, {"ok": self.local_request(), "auth": "none", "configured": True})
+            return self.send_json(200 if self.local_request() else 403, {"ok": self.local_request(), "host": "local", "auth": "none", "configured": True})
         return super().do_GET()
 
     def do_POST(self):

@@ -108,7 +108,8 @@
 
   // ── Saving: Vercel functions (api/*.py, passcode) or local scripts/serve.py ──
   let api = 'checking'; // 'checking' | 'on' | 'off' | 'unconfigured'
-  let apiAuth = 'none'; // 'none' (local server) | 'passcode' (hosted)
+  let apiAuth = 'none'; // 'passcode' when the hosted site has NOTES_PASSCODE set
+  let apiHosted = false; // true on Vercel, where saves reach the bundle only after a redeploy
   async function connectApi() {
     if (!/^https?:$/.test(location.protocol)) { api = 'off'; return; }
     try {
@@ -116,6 +117,7 @@
       const data = res.ok ? await res.json() : null;
       if (!data || !data.ok) { api = 'off'; return; }
       apiAuth = data.auth || 'none';
+      apiHosted = data.host === 'vercel';
       api = data.configured === false ? 'unconfigured' : 'on';
     } catch (e) { api = 'off'; }
   }
@@ -197,7 +199,7 @@
     const areas = SECTIONS.map(([k, label]) => `<label class="form-q">${label}<textarea name="${k}" rows="2" maxlength="2000">${esc(v.answers[k] || '')}</textarea></label>`).join('');
     let msg = '';
     if (api === 'off') msg = `<div class="form-msg warn">Saving works on the hosted site, or locally through <code>python3 scripts/serve.py</code>. What you type here is kept.</div>`;
-    else if (api === 'unconfigured') msg = `<div class="form-msg warn">Saving isn't set up on this deployment yet: add <code>GITHUB_TOKEN</code> and <code>NOTES_PASSCODE</code> in Vercel, then redeploy. What you type here is kept.</div>`;
+    else if (api === 'unconfigured') msg = `<div class="form-msg warn">Saving isn't set up on this deployment yet: add <code>GITHUB_TOKEN</code> in Vercel, then redeploy. What you type here is kept.</div>`;
     else if (formErrors[key]) msg = `<div class="form-msg error">${esc(formErrors[key])}</div>`;
     const off = api === 'off' || api === 'unconfigured' ? ' disabled' : '';
     const pass = api === 'on' && apiAuth === 'passcode' && !store.get(PREF_PASS, '')
@@ -253,8 +255,8 @@
       const data = await res.json().catch(() => ({}));
       if (res.status === 401) store.del(PREF_PASS);
       if (!res.ok) throw new Error(data.error || `save failed (${res.status})`);
-      if (apiAuth === 'passcode') {
-        store.set(PREF_PASS, headers['X-Notes-Passcode']);
+      if (apiAuth === 'passcode') store.set(PREF_PASS, headers['X-Notes-Passcode']);
+      if (apiHosted) {
         const pending = store.get(PREF_PENDING, {}) || {};
         pending[data.note.slug] = { note: data.note, saved_at: Date.now() };
         store.set(PREF_PENDING, pending);
@@ -263,7 +265,7 @@
       applySaved(data.note, key);
     } catch (e) {
       formErrors[key] = e.message === 'Failed to fetch'
-        ? (apiAuth === 'passcode' ? 'Couldn\'t reach the site\'s save function. Check your connection and save again; your text is kept.' : 'The local server stopped. Restart python3 scripts/serve.py, then save again; your text is kept.')
+        ? (apiHosted ? 'Couldn\'t reach the site\'s save function. Check your connection and save again; your text is kept.' : 'The local server stopped. Restart python3 scripts/serve.py, then save again; your text is kept.')
         : e.message;
       render();
     }

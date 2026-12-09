@@ -3,7 +3,8 @@ committing it to GitHub. Vercel then redeploys, so the site rebuilds from GitHub
 
 Environment variables (Vercel > Project > Settings > Environment Variables):
   GITHUB_TOKEN    fine-grained token, this repo only, "Contents: Read and write"
-  NOTES_PASSCODE  passcode the site asks for once per browser; requests without it are refused
+  NOTES_PASSCODE  optional. If set, the site asks for it once per browser and requests without it
+                  are refused. If unset, anyone who can reach the site can save notes (the user's choice).
   GITHUB_REPO     optional, default KwonKamerra/semis-market-map
   GITHUB_BRANCH   optional, default main
   GITHUB_API_URL  optional, for tests only
@@ -17,6 +18,7 @@ import sys
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler
+from urllib.parse import urlsplit
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -126,16 +128,26 @@ class handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def cross_site(self):
+        """True for a browser request sent from another website (its Origin differs from this host)."""
+        origin = self.headers.get("Origin")
+        if not origin:
+            return False  # not a cross-site browser request (e.g. curl); only the passcode, if set, stops those
+        hosts = {(self.headers.get(h) or "").lower() for h in ("Host", "X-Forwarded-Host")} - {""}
+        return urlsplit(origin).netloc.lower() not in hosts
+
     def do_POST(self):
         cfg = settings()
-        if not cfg["token"] or not cfg["passcode"]:
-            return self.send_json(503, {"error": "Saving isn't set up yet: add GITHUB_TOKEN and NOTES_PASSCODE in Vercel, then redeploy."})
-        # A custom header also forces a CORS preflight, which this function never approves, so other sites can't post here.
-        given = self.headers.get("X-Notes-Passcode", "")
-        if not hmac.compare_digest(given.encode("utf-8"), cfg["passcode"].encode("utf-8")):
-            return self.send_json(401, {"error": "Wrong or missing passcode.", "need_passcode": True})
-        if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
-            return self.send_json(415, {"error": "JSON only"})
+        if not cfg["token"]:
+            return self.send_json(503, {"error": "Saving isn't set up yet: add GITHUB_TOKEN in Vercel, then redeploy."})
+        # Requiring JSON forces a CORS preflight, which this function never approves, so other
+        # websites' pages can't post here; the Origin check covers browsers that skip it.
+        if self.headers.get("Content-Type", "").split(";")[0] != "application/json" or self.cross_site():
+            return self.send_json(403, {"error": "same-site JSON requests only"})
+        if cfg["passcode"]:
+            given = self.headers.get("X-Notes-Passcode", "")
+            if not hmac.compare_digest(given.encode("utf-8"), cfg["passcode"].encode("utf-8")):
+                return self.send_json(401, {"error": "Wrong or missing passcode.", "need_passcode": True})
         try:
             length = int(self.headers.get("Content-Length", 0))
             if length > MAX_BODY:

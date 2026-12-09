@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-09 17:56 UTC — Cowork (main)
+
+The passcode is now optional, at the user's request. The site is public and saving needs only `GITHUB_TOKEN`; with `NOTES_PASSCODE` unset, anyone who can reach the site can save notes. To limit drive-by abuse, `api/note.py` refuses saves sent from other websites' pages (JSON-only requests plus an Origin check against Host and X-Forwarded-Host). `/api/health` now reports `host` and `auth`. Tested in the Vercel/GitHub stand-ins in both modes.
+
+Needs: Nothing. If junk notes ever appear in `notes/`, the fix is to set `NOTES_PASSCODE` in Vercel.
+
 ## 2026-12-09 03:36 UTC — Cowork (main)
 
 The hosted site is live at https://semis-market-map.vercel.app, built from `3c50026` (bundle `built_ts` 03:34 UTC); URL added to README. Saving isn't configured yet (`/api/health` reports `configured: false`), and the site is publicly readable without a login.
