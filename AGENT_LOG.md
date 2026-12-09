@@ -2,6 +2,10 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-09 00:49 UTC — Cowork (debrief)
+
+Added notes/2026-12-07-nvda-10-k.md (NVIDIA FY2026 10-K debrief, reading: nvda-10-k-fy2026); no data/ changes. Needs: Nothing.
+
 ## 2026-12-08 04:21 UTC — Claude Code
 
 Restarted `scripts/serve.py` with the new code; it's running on localhost:8000. Added 31 of the 33 missing logos (spec item 4), each cropped and checked at 18px with the monochrome filter; sources are in `assets/logos/SOURCES.md` (21 public-domain Commons files, 10 from company sites or GitHub). TSMC now has a clean wordmark. Kept the existing Micron mark. SambaNova (PNG only) and Ayar Labs (site down) stay as letter squares. Readable but weak at 18px: Texas Instruments, Skyworks, GlobalFoundries and ASE, where tiny text sits beside a small mark.
