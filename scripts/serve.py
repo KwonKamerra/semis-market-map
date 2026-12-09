@@ -12,29 +12,23 @@ is committed and pushed, so other devices and the other Claude sessions see it.
 
 import argparse
 import json
-import re
 import subprocess
 import sys
 import threading
 import webbrowser
-from datetime import date
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402  (shares the note format and paths)
+import notes_api  # noqa: E402  (shared with api/note.py on Vercel)
+from notes_api import BadRequest  # noqa: E402
 
 ROOT = build.ROOT
 NOTES = build.NOTES
 SYNC_DELAY_S = 5
 LOCAL_HOSTS = {"localhost", "127.0.0.1"}
-MAX_ANSWER = 2000
-SHORT_TEXT = re.compile(r"^[^\x00-\x1f\x7f]{0,40}$")       # doc, period: one short line
-TITLE_TEXT = re.compile(r"^[^\x00-\x1f\x7f]{0,200}$")
-ITEM_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,99}$")
-SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,150}$")
-DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 file_lock = threading.Lock()
 
@@ -98,86 +92,27 @@ class Syncer:
             print("[serve] Pushed.")
 
 
-class BadRequest(Exception):
-    pass
-
-
 def companies_by_id():
     return {c["id"]: c for c in build.load_json("companies.json")}
 
 
-def text_field(body, key, pattern, required=False):
-    value = body.get(key, "")
-    if value is None:
-        value = ""
-    if not isinstance(value, str) or not pattern.match(value.strip()):
-        raise BadRequest(f"{key} must be short plain text")
-    value = value.strip()
-    if required and not value:
-        raise BadRequest(f"{key} is required")
-    return value
-
-
 def save_note(body):
-    """Create or overwrite a note from a POST body. Returns (slug, parsed note)."""
-    companies = companies_by_id()
-    company = body.get("company")
-    if company not in companies:
-        raise BadRequest("company must be an id in companies.json")
-    doc = text_field(body, "doc", SHORT_TEXT, required=True)
-    period = text_field(body, "period", SHORT_TEXT)
-    title = text_field(body, "title", TITLE_TEXT)
-    source = (body.get("source") or "").strip()
-    if source and (not source.startswith("https://") or len(source) > 500 or any(ch.isspace() for ch in source)):
-        raise BadRequest("source must be an https:// URL")
-    reading = (body.get("reading") or "").strip()
-    if reading and not ITEM_ID.match(reading):
-        raise BadRequest("reading must be a reading-queue id")
-    answers = body.get("answers") or {}
-    if not isinstance(answers, dict):
-        raise BadRequest("answers must be an object")
-    clean = {}
-    for key, _ in build.SECTIONS:
-        value = answers.get(key) or ""
-        if not isinstance(value, str) or len(value) > MAX_ANSWER:
-            raise BadRequest(f"each answer must be text of {MAX_ANSWER} characters or less")
-        clean[key] = value
-    if not title:
-        title = f"{companies[company]['name']} {doc}" + (f", {period}" if period else "")
-
+    """Create or overwrite a note file from a POST body. Returns (slug, parsed note, edited?)."""
+    fields = notes_api.parse_request(body, companies_by_id())
     notes_dir = NOTES.resolve()
-    slug = body.get("slug")
-    if slug:  # edit: overwrite an existing note, keeping its date and reading id
-        if not isinstance(slug, str) or not SLUG.match(slug):
-            raise BadRequest("bad slug")
+    if "slug" in fields:  # edit
+        slug = fields["slug"]
         path = (NOTES / f"{slug}.md").resolve()
         if path.parent != notes_dir or not path.exists():
             raise BadRequest("no such note")
         previous = path.read_text(encoding="utf-8")
-        old, err = build.parse_note_text(previous, slug)
-        if err:
-            raise BadRequest(f"existing note can't be parsed: {err}")
-        date_read, reading = old["date_read"], reading or old.get("reading", "")
     else:
         previous = None
-        date_read = body.get("date_read") or date.today().isoformat()
-        if not isinstance(date_read, str) or not DATE.match(date_read):
-            raise BadRequest("date_read must be YYYY-MM-DD")
-        doc_slug = re.sub(r"[^a-z0-9]+", "-", doc.lower()).strip("-") or "note"
-        base = f"{date_read}-{company}-{doc_slug}"
-        slug, n = base, 2
-        while (NOTES / f"{slug}.md").exists():
-            slug, n = f"{base}-{n}", n + 1
+        slug = next(s for s in notes_api.candidate_slugs(fields) if not (NOTES / f"{s}.md").exists())
         path = (NOTES / f"{slug}.md").resolve()
         if path.parent != notes_dir:
             raise BadRequest("bad note path")
-
-    meta = {"title": title, "company": company, "doc": doc, "period": period,
-            "date_read": date_read, "reading": reading, "source": source}
-    text = build.format_note(meta, clean)
-    note, err = build.parse_note_text(text, slug)
-    if err:
-        raise BadRequest(f"note would be invalid: {err}")
+    text, note = notes_api.compose(fields, slug, previous)
 
     path.write_text(text, encoding="utf-8")
     result = rebuild()
@@ -217,7 +152,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.split("?")[0] == "/api/health":
-            return self.send_json(200 if self.local_request() else 403, {"ok": self.local_request()})
+            return self.send_json(200 if self.local_request() else 403, {"ok": self.local_request(), "auth": "none", "configured": True})
         return super().do_GET()
 
     def do_POST(self):
@@ -231,8 +166,6 @@ class Handler(SimpleHTTPRequestHandler):
             if length > 20_000:
                 return self.send_json(413, {"error": "too large"})
             body = json.loads(self.rfile.read(length) or b"{}")
-            if not isinstance(body, dict):
-                raise BadRequest("expected a JSON object")
             with file_lock:
                 slug, note, edited = save_note(body)
         except (ValueError, BadRequest) as e:

@@ -20,6 +20,8 @@
   const PREF_PRIVATE = 'semis.showPrivate';
   const PREF_TOASTS = 'semis.layerToastsShown';
   const DRAFT = 'semis.draft.';
+  const PREF_PASS = 'semis.passcode';
+  const PREF_PENDING = 'semis.pendingNotes';
   let showPrivate = store.get(PREF_PRIVATE, false) === true;
 
   // ── Data & indexes ─────────────────────────────────
@@ -29,6 +31,20 @@
   const layerById = Object.fromEntries(D.layers.map((l, i) => [l.id, { ...l, index: i }]));
   const companyById = Object.fromEntries(D.companies.map(c => [c.id, c]));
   const logoSet = new Set(D.logos || []);
+
+  // On the hosted site a saved note reaches the bundle only after Vercel redeploys (about a minute).
+  // Until a bundle built after the save arrives, keep showing the note from this browser's copy.
+  (function mergePending() {
+    const pending = store.get(PREF_PENDING, {}) || {};
+    const built = Date.parse(D.built_ts || '') || 0;
+    let changed = false;
+    for (const [slug, p] of Object.entries(pending)) {
+      if (!p || !p.note || built > p.saved_at) { delete pending[slug]; changed = true; continue; }
+      const i = D.notes.findIndex(n => n.slug === slug);
+      if (i >= 0) D.notes[i] = p.note; else D.notes.push(p.note);
+    }
+    if (changed) store.set(PREF_PENDING, pending);
+  })();
 
   let notesByCompany = {};
   function reindex() {
@@ -90,13 +106,17 @@
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const fmtDay = (d, withYear) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(withYear ? { year: 'numeric' } : {}) });
 
-  // ── Local server (scripts/serve.py) ────────────────
-  let api = 'checking'; // 'checking' | 'on' | 'off'
+  // ── Saving: Vercel functions (api/*.py, passcode) or local scripts/serve.py ──
+  let api = 'checking'; // 'checking' | 'on' | 'off' | 'unconfigured'
+  let apiAuth = 'none'; // 'none' (local server) | 'passcode' (hosted)
   async function connectApi() {
     if (!/^https?:$/.test(location.protocol)) { api = 'off'; return; }
     try {
       const res = await fetch('api/health', { cache: 'no-store' });
-      api = res.ok ? 'on' : 'off';
+      const data = res.ok ? await res.json() : null;
+      if (!data || !data.ok) { api = 'off'; return; }
+      apiAuth = data.auth || 'none';
+      api = data.configured === false ? 'unconfigured' : 'on';
     } catch (e) { api = 'off'; }
   }
 
@@ -176,12 +196,16 @@
         </div>`;
     const areas = SECTIONS.map(([k, label]) => `<label class="form-q">${label}<textarea name="${k}" rows="2" maxlength="2000">${esc(v.answers[k] || '')}</textarea></label>`).join('');
     let msg = '';
-    if (api === 'off') msg = `<div class="form-msg warn">Saving needs the local server: run <code>python3 scripts/serve.py</code> and use the site it opens. What you type here is kept.</div>`;
+    if (api === 'off') msg = `<div class="form-msg warn">Saving works on the hosted site, or locally through <code>python3 scripts/serve.py</code>. What you type here is kept.</div>`;
+    else if (api === 'unconfigured') msg = `<div class="form-msg warn">Saving isn't set up on this deployment yet: add <code>GITHUB_TOKEN</code> and <code>NOTES_PASSCODE</code> in Vercel, then redeploy. What you type here is kept.</div>`;
     else if (formErrors[key]) msg = `<div class="form-msg error">${esc(formErrors[key])}</div>`;
-    const off = api === 'off' ? ' disabled' : '';
+    const off = api === 'off' || api === 'unconfigured' ? ' disabled' : '';
+    const pass = api === 'on' && apiAuth === 'passcode' && !store.get(PREF_PASS, '')
+      ? `<label class="form-q form-pass">Passcode <span class="muted">(asked once on this browser)</span><input type="password" name="passcode" autocomplete="current-password"></label>` : '';
     return `<form class="note-form" data-form="${esc(key)}" onsubmit="return false">
       ${fixed}
       ${areas}
+      ${pass}
       ${msg}
       <div class="form-actions">
         <button type="button" class="btn primary" data-action="save"${off}>Save</button>
@@ -208,6 +232,12 @@
     const v = collect(form, key);
     if (blank) SECTIONS.forEach(([k]) => (v.answers[k] = ''));
     if (api !== 'on') { render(); return; }
+    const headers = { 'Content-Type': 'application/json' };
+    if (apiAuth === 'passcode') {
+      const pass = (form.elements.passcode ? form.elements.passcode.value : store.get(PREF_PASS, '')).trim();
+      if (!pass) { formErrors[key] = 'Enter the passcode to save.'; render(); return; }
+      headers['X-Notes-Passcode'] = pass;
+    }
     let title = '';
     if (ctx.kind === 'queue') title = ctx.item.title;
     else if (ctx.kind === 'edit' && v.doc === ctx.note.doc && v.period === (ctx.note.period || '')) title = ctx.note.title;
@@ -219,13 +249,22 @@
     form.querySelectorAll('button').forEach(b => (b.disabled = true));
     form.querySelector('[data-action="save"]').textContent = 'Saving…';
     try {
-      const res = await fetch('api/note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await fetch('api/note', { method: 'POST', headers, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 401) store.del(PREF_PASS);
       if (!res.ok) throw new Error(data.error || `save failed (${res.status})`);
+      if (apiAuth === 'passcode') {
+        store.set(PREF_PASS, headers['X-Notes-Passcode']);
+        const pending = store.get(PREF_PENDING, {}) || {};
+        pending[data.note.slug] = { note: data.note, saved_at: Date.now() };
+        store.set(PREF_PENDING, pending);
+      }
       delete formErrors[key];
       applySaved(data.note, key);
     } catch (e) {
-      formErrors[key] = e.message === 'Failed to fetch' ? 'The local server stopped. Restart python3 scripts/serve.py, then save again; your text is kept.' : e.message;
+      formErrors[key] = e.message === 'Failed to fetch'
+        ? (apiAuth === 'passcode' ? 'Couldn\'t reach the site\'s save function. Check your connection and save again; your text is kept.' : 'The local server stopped. Restart python3 scripts/serve.py, then save again; your text is kept.')
+        : e.message;
       render();
     }
   }

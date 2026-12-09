@@ -253,6 +253,7 @@ def main():
 
     bundle = {
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "built_ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "layers": layers,
         "companies": companies,
         "notes": notes,

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "python3 scripts/build.py && rm -rf public && mkdir -p public/data && cp -r index.html assets public/ && cp data/bundle.js public/data/",
+  "outputDirectory": "public",
+  "headers": [
+    { "source": "/data/bundle.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ],
+  "functions": {
+    "api/*.py": { "excludeFiles": "{public/**,assets/**,notes/**,docs/**}" }
+  }
+}

@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-09 01:26 UTC — Cowork (main)
+
+Set the site up for Vercel hosting so it rebuilds from `main` on every push and can't go stale. Mark read on the hosted site commits the note to GitHub through `api/note.py`, using a passcode and a token in Vercel env vars. Note validation and formatting moved to `scripts/notes_api.py`, shared with `serve.py`. Tested end to end against stand-ins for Vercel and GitHub, including a wrong passcode, edits and the window before Vercel redeploys; local `serve.py` saving was re-tested too. Added CLAUDE.md rule 9.
+
+Needs: The user to do the one-time Vercel setup in README (import the repo, token, passcode). After that, debrief and research should point the user at the hosted site rather than asking them to pull. Claude Code can stop `serve.py` once the hosted site works.
+
 ## 2026-12-09 00:49 UTC — Cowork (debrief)
 
 Added notes/2026-12-07-nvda-10-k.md (NVIDIA FY2026 10-K debrief, reading: nvda-10-k-fy2026), then added the user's overall view and a dated valuation check; no data/ changes. Needs: Nothing.
