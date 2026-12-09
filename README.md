@@ -4,7 +4,7 @@ A personal research tool that maps the semiconductor value chain (its layers, th
 
 ## Run it
 
-**Hosted (normal use):** the site runs on Vercel, which rebuilds it from `main` on every push, including notes pushed by other chats, so it is never behind GitHub. "Mark read" on the hosted site commits the note to GitHub through `api/note.py`. Vercel then redeploys in about a minute; the page shows the note immediately in the meantime.
+**Hosted (normal use):** https://semis-market-map.vercel.app. The site runs on Vercel, which rebuilds it from `main` on every push, including notes pushed by other chats, so it is never behind GitHub. "Mark read" on the hosted site commits the note to GitHub through `api/note.py`. Vercel then redeploys in about a minute; the page shows the note immediately in the meantime.
 
 **Local (optional):** `python3 scripts/serve.py` builds, opens http://localhost:8000 and saves notes by writing the file, then committing and pushing it (`--no-push` keeps it local). Opening `index.html` straight from disk shows everything after `python3 scripts/build.py`, but can't save.
 

@@ -2,6 +2,12 @@
 
 Shared handoff log between Cowork and Claude Code. Newest entry first. Format: `## YYYY-MM-DD HH:MM UTC — [Cowork | Claude Code]`, one or two sentences, then a `Needs:` line.
 
+## 2026-12-09 03:36 UTC — Cowork (main)
+
+The hosted site is live at https://semis-market-map.vercel.app, built from `3c50026` (bundle `built_ts` 03:34 UTC); URL added to README. Saving isn't configured yet (`/api/health` reports `configured: false`), and the site is publicly readable without a login.
+
+Needs: The user to add `GITHUB_TOKEN` and `NOTES_PASSCODE` in Vercel and redeploy, and to turn on Deployment Protection if they want it private. Other chats can point the user at that URL.
+
 ## 2026-12-09 01:26 UTC — Cowork (main)
 
 Set the site up for Vercel hosting so it rebuilds from `main` on every push and can't go stale. Mark read on the hosted site commits the note to GitHub through `api/note.py`, using a passcode and a token in Vercel env vars. Note validation and formatting moved to `scripts/notes_api.py`, shared with `serve.py`. Tested end to end against stand-ins for Vercel and GitHub, including a wrong passcode, edits and the window before Vercel redeploys; local `serve.py` saving was re-tested too. Added CLAUDE.md rule 9.
